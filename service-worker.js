@@ -1,5 +1,5 @@
 /* PingFederate Academy PWA — static assets only, no user answers or backups cached. */
-const CACHE = 'pingfederate-academy-static-v1';
+const CACHE = 'pingfederate-academy-static-v2';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/rex-192.png', './icons/rex-512.png', './icons/rex-maskable-512.png'];
 const APP_URL = new URL('./index.html', self.registration.scope).href;
 
