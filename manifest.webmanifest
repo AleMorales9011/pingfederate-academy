@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "PingFederate Academy — Learn with Rex",
+  "short_name": "Rex Academy",
+  "description": "Learn PingFederate from fundamentals to certification through short lessons, active recall, and hands-on simulations.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#171729",
+  "theme_color": "#171729",
+  "icons": [
+    {
+      "src": "./icons/rex-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/rex-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/rex-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "education",
+    "productivity"
+  ]
+}

@@ -1,37 +1,32 @@
-# PingFederate Academy · Rex Edition
+# PingFederate Academy — Rex PWA
 
-A **PingFederate-only** version of the existing offline-first Rex learning app.
+An installable, offline-ready version of the current PingFederate-only learning application.
 
-## Run
-Open `index.html` in a modern browser. For GitHub Pages, upload `index.html` to the repository root and enable Pages hosting (branch root). It does not need a backend for its current features.
+## GitHub Pages
 
-## Included
-- 12 beginner PingFederate foundation lessons (WHAT / WHY / HOW, comparisons, use cases, pitfalls)
-- 24 independently mapped study objectives
-- 222 original PingFederate certification practice questions (78 original + 96 advanced + 48 additional)
-- Guided study missions, timed 70-question mock exams, active recall, spaced repetition
-- PingFederate Mastery Lab, simulated configuration and troubleshooting exercises
-- Rex sounds/animations, study motivation, progress backup export/import
+This repository publishes from `main` → `/ (root)` at `https://alemorales9011.github.io/pingfederate-academy/`. Deploy `index.html`, `manifest.webmanifest`, `service-worker.js`, and the **icons/** folder together at the repository root. Relative URLs in the manifest and the service worker support GitHub Pages project subpaths.
 
-## Streamlining
-The PingOne, PingAccess, PingDirectory, and DaVinci **certification tracks**, associated foundation lessons, and question banks are removed from the shipped app. These products may still be mentioned briefly in PingFederate lessons as comparisons to explain what PingFederate does and does not do.
+## Install on Android
 
-The original general identity fundamentals remain as supporting concept/reference material, but primary navigation now starts in the PingFederate-specific foundations.
+1. Open the deployed URL in **Chrome** (normal browser window, not private browsing).
+2. Chrome three-dot menu → **Install app**, if available; otherwise **Add to Home screen**.
+3. Tap **Rex Academy** from the home screen.
+4. Open once while connected so the service worker can cache the learning app. Test offline by turning on airplane mode and reopening.
 
-## Files
-- `index.html`: complete working standalone source (all CSS, JS, and image assets embedded).
-- `foundation_curriculum_reference.json`: extracted PingFederate curriculum for inspection/reference.
-- `question_bank_reference.json`: a snapshot of all 222 original PingFederate practice items for review/reference.
+## Contents
 
-The reference JSON files are **not loaded at runtime**; the working app includes embedded content in `index.html`. Editing a JSON reference alone will **not** change the app.
+- `index.html`: Existing PingFederate course and UI with PWA manifest link and safe worker registration.
+- `manifest.webmanifest`: App name, project-relative start URL and icons.
+- `service-worker.js`: Same-origin/offline static cache. Navigation is network-first, cache fallback. Version bump CACHE on changes to static icons.
+- `icons/rex-192.png`, `icons/rex-512.png`: PNG icons using the existing Rex artwork.
+- `icons/rex-maskable-512.png`: Mask-safe icon for Android launchers.
+- `icons/*.svg` and `rex-660.webp`: Source assets for future customization.
+- Reference JSON snapshots: present for auditing only; runtime content is embedded inside `index.html`.
 
-## Progress and migration
-The original `identity-lab-v1` browser storage key and progress-export format were preserved. If opening this new HTML file gives a fresh session, use **Settings > Import Progress** with the JSON file exported from the previous app. Old progress related to removed certification tracks is not shown, and importing an old backup does not automatically delete those records.
+## Study data and updates
 
-Local browser storage is origin-specific. GitHub Pages hosting will create a new origin. Export a JSON backup from the older file and import it into the hosted version.
+The existing app's browser-local storage keys and export/import controls are unchanged. On the same website origin, progress should remain intact after this update. The service worker caches only app files, not learning data. Clearing browser/site data **can** erase progress. Export a JSON backup regularly. Progress does not sync between devices. On each online visit the HTML is refreshed from the network; offline visits use the latest cached copy.
 
-## Safety/accuracy
-All practice questions and explanations are independent learning content, not Ping-authored certification questions, and passing an in-app mock does not guarantee certification. The simulated console does not configure a real PingFederate deployment.
+## Scope
 
-## Next step
-Convert this single-service static site to a Progressive Web App (PWA) after deploying it to GitHub Pages. Push notifications will need a push service; Android home-screen widgets will require a native component.
+This release does **not** implement push notifications, scheduled reminders, cloud sync, or Android native widgets. GitHub Pages is static hosting.

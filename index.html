@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#171729" />
   <meta name="description" content="Ping Identity learning app: simple English what, why, when and how explanations plus practice, simulated configuration and certification prep." />
+  <!-- PWA: project-relative paths keep installation within /pingfederate-academy/ on GitHub Pages. -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/rex-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Rex Academy" />
   <title>PingFederate Academy · Rex</title>
   <style>
     :root { --bg:#f5f6fb;--white:#fff;--ink:#202236;--muted:#81859a;--purple:#6759ed;--purple-d:#5548d7;--purple-pale:#f0edff;--border:#e8eaf1;--green:#187e65;--green-pale:#e9faf2;--red:#b84a5d;--red-pale:#fff0f2;--gold:#d18b27;--gold-pale:#fff6e5;--sidebar:#17182a;--shadow:0 14px 42px rgba(32,34,54,.045); }
@@ -4641,5 +4648,16 @@ if(!introSeen && route==='cert-detail' && !state.certActive){route='sv-home'}
 singleTrackSafety();
 render();
 })();
-</script></body>
+</script>
+<script>
+// Register offline support on secure hosting only. No automatic notifications or data synchronization.
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js', {scope:'./'}).catch(error => {
+      console.warn('Offline support could not be activated:', error);
+    });
+  });
+}
+</script>
+</body>
 </html>
