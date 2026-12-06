@@ -1,0 +1,4094 @@
+[
+  {
+    "id": "PFP-001-001",
+    "track": "PFP-001",
+    "objective": "1.01",
+    "prompt": "Your team is sizing a new PingFederate deployment. What should be verified before choosing a Java runtime?",
+    "options": [
+      "The browser's Java plugin version",
+      "The SAML NameID format",
+      "The supported JVM matrix for the target PingFederate release",
+      "The user's LDAP password policy"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Compatibility depends on the PingFederate release. Check its published system requirements rather than guessing a Java version.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-002",
+    "track": "PFP-001",
+    "objective": "1.01",
+    "prompt": "A security team needs to permit administration without exposing runtime sign-in services on the same endpoint. Which approach best matches PingFederate's architecture?",
+    "options": [
+      "Use a single SSH port for all browser SSO requests",
+      "Separate administrative-console and runtime listeners",
+      "Run the Admin API through the SAML ACS endpoint",
+      "Expose only the LDAP listener to every partner"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "PingFederate has separate administration and runtime functions; firewall and listener policy should reflect that separation.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-003",
+    "track": "PFP-001",
+    "objective": "1.01",
+    "prompt": "Traffic estimates grow from hundreds to thousands of login flows per minute. Where should performance capacity primarily scale?",
+    "options": [
+      "Additional auditor accounts",
+      "More browser bookmarks",
+      "Runtime engine nodes that process authentication traffic",
+      "An increased number of SAML NameID formats"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Runtime engines handle the user-facing protocol load; size and scale them to traffic and availability needs.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-004",
+    "track": "PFP-001",
+    "objective": "1.02",
+    "prompt": "A Linux administrator wants a first-run smoke check after extracting PingFederate. Which action is appropriate?",
+    "options": [
+      "Create a DaVinci connector first",
+      "Run dsconfig against the PingFederate install",
+      "Publish an OAuth scope before starting the server",
+      "Launch the provided server script and verify startup"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "PingFederate includes platform startup scripts; verifying startup precedes federation configuration.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-005",
+    "track": "PFP-001",
+    "objective": "1.02",
+    "prompt": "Which account is the safer choice for running a production PingFederate service?",
+    "options": [
+      "The root user for every process",
+      "A normal end user's browser account",
+      "A dedicated least-privileged operating-system service account",
+      "A partner organization's administrator account"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "A dedicated service identity reduces blast radius and supports predictable file permissions.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-006",
+    "track": "PFP-001",
+    "objective": "1.02",
+    "prompt": "An administrator assumes installing PingFederate always requires a separate SQL database. What is the most accurate correction?",
+    "options": [
+      "Every PingFederate instance must use Oracle",
+      "The admin console requires a running SCIM server",
+      "Only LDAP can store the binary installation",
+      "Its core configuration does not require a separate external SQL database"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "The core product can run with filesystem-based configuration; external stores are configured for integration needs.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-007",
+    "track": "PFP-001",
+    "objective": "1.03",
+    "prompt": "On the initial admin-console visit, which action is typically part of first-time setup?",
+    "options": [
+      "Issuing access tokens before a server identity exists",
+      "Installing a browser extension to process OAuth",
+      "Defining every partner's production SAML assertion",
+      "Importing the license and establishing administrative access"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "First-run setup establishes product licensing and a usable administrative configuration.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-008",
+    "track": "PFP-001",
+    "objective": "1.03",
+    "prompt": "Why must a deployment's externally visible runtime base URL be set correctly?",
+    "options": [
+      "It configures every LDAP index automatically",
+      "It determines each user's password expiration",
+      "It replaces the signing certificate's private key",
+      "Partners and clients rely on it to address protocol services"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Incorrect published URLs can cause endpoint, redirect, and metadata mismatches.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-009",
+    "track": "PFP-001",
+    "objective": "1.03",
+    "prompt": "An engineer configures the initial PingFederate server but does not yet have any federation partners. Can basic setup still be completed?",
+    "options": [
+      "No, all users must enroll in OTP first",
+      "Yes, partner SSO connections can be added after initial setup",
+      "No, every possible SAML partner is mandatory at first launch",
+      "Only after an OAuth access token is issued"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Initial setup and downstream federation integrations are separate stages.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-010",
+    "track": "PFP-001",
+    "objective": "1.04",
+    "prompt": "A team is planning a major PingFederate version upgrade. What should happen first?",
+    "options": [
+      "Disable logging permanently",
+      "Review release-specific prerequisites and preserve a recoverable configuration",
+      "Overwrite the live install without a backup",
+      "Delete all certificates to prevent conflicts"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Upgrade planning includes compatibility review and a recovery strategy before moving configuration.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-011",
+    "track": "PFP-001",
+    "objective": "1.04",
+    "prompt": "An upgraded PingFederate build loses a custom log format. What is the likely process gap?",
+    "options": [
+      "The browser has no RelayState cookie",
+      "Custom logging configuration was not reconciled during the upgrade",
+      "An OAuth scope was set to exclusive",
+      "The access-token audience was omitted"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Configuration customizations may require explicit merge or reapplication during upgrades.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-012",
+    "track": "PFP-001",
+    "objective": "1.04",
+    "prompt": "In a conventional clustered PingFederate upgrade, which sequence is a sensible starting point?",
+    "options": [
+      "Restore an obsolete license after deleting the current one",
+      "Update only the load balancer and skip every node",
+      "Update the configuration authority first, then runtime engines under a controlled plan",
+      "Upgrade every engine while leaving configuration incompatible"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Cluster upgrades require documented ordering, compatibility checks, and verification of replication.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-013",
+    "track": "PFP-001",
+    "objective": "2.01",
+    "prompt": "Which PingFederate file is the primary place to configure server operating mode and listener properties?",
+    "options": [
+      "the SAML assertion XML",
+      "the browser's hosts file",
+      "bin/run.properties",
+      "server.log"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "run.properties controls key startup and listener behavior, and changes generally require a server restart.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-014",
+    "track": "PFP-001",
+    "objective": "2.01",
+    "prompt": "A deployment needs a JVM heap adjustment. What type of file should the operator inspect first?",
+    "options": [
+      "The IdP metadata XML",
+      "The dedicated JVM memory options configuration",
+      "The user's MFA registration page",
+      "The OIDC discovery document"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Memory sizing is a JVM/runtime concern, not a federation attribute-mapping setting.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-015",
+    "track": "PFP-001",
+    "objective": "2.01",
+    "prompt": "After changing run.properties on the console node, an engine still uses its old port. Why?",
+    "options": [
+      "SAML assertions permanently pin the old port",
+      "OAuth requires the engine to use port 443",
+      "Engine-local runtime properties are not automatically replicated from the console",
+      "LDAP always overrides process listener settings"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Operational properties such as engine listener settings must be managed per node.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-016",
+    "track": "PFP-001",
+    "objective": "2.02",
+    "prompt": "An enterprise wants PingFederate admin-console sign-in backed by an existing directory. Which integration category applies?",
+    "options": [
+      "SAML encryption of every access token",
+      "Replacing every runtime engine with an LDAP proxy",
+      "External LDAP-backed administrator authentication",
+      "Disabling admin RBAC"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "PingFederate can use configured external authentication for console access while retaining administrative role controls.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-017",
+    "track": "PFP-001",
+    "objective": "2.02",
+    "prompt": "LDAP authentication succeeds but a directory user cannot administer PingFederate. What should be checked?",
+    "options": [
+      "SAML Assertion Consumer Service URL",
+      "Mapping of directory groups or attributes to PingFederate roles",
+      "The mobile device's lock screen",
+      "OAuth PKCE code challenge method"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Authenticating an admin does not automatically grant the required PingFederate administrator role.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-018",
+    "track": "PFP-001",
+    "objective": "2.02",
+    "prompt": "When switching console authentication away from local accounts, which precaution is particularly important?",
+    "options": [
+      "Delete every configuration archive",
+      "Retain a tested administrative recovery path",
+      "Set all users to the highest role",
+      "Expose the console publicly without restrictions"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "External authentication failures can lock administrators out; plan and test recovery before cutover.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-019",
+    "track": "PFP-001",
+    "objective": "2.03",
+    "prompt": "An existing PingFederate instance receives a replacement license file. What should the admin do?",
+    "options": [
+      "Store it as a refresh token in a browser",
+      "Convert it into a DNS SRV record",
+      "Upload it as a SAML assertion to every SP",
+      "Use the documented license management process to apply and verify it"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "License operations are administrative and separate from federation tokens or protocols.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-020",
+    "track": "PFP-001",
+    "objective": "2.03",
+    "prompt": "A production upgrade is complete but a required feature appears unavailable. Which early check is reasonable?",
+    "options": [
+      "Disable certificate validation",
+      "Verify installed license entitlements and version compatibility",
+      "Reset all end-user MFA devices",
+      "Recreate every SP-initiated AuthnRequest"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Licensing can constrain edition or features, especially across versions.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-021",
+    "track": "PFP-001",
+    "objective": "2.03",
+    "prompt": "Why should license expiration be monitored rather than discovered on exam day?",
+    "options": [
+      "It causes every user to change their SAML subject automatically",
+      "It enables implicit OAuth flow by default",
+      "It is an operational risk that can affect product use or feature availability",
+      "It changes LDAP distinguished names"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Proactive license monitoring is a routine maintenance responsibility.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-022",
+    "track": "PFP-001",
+    "objective": "2.04",
+    "prompt": "A compliance analyst should inspect configurations but not edit them. Which approach follows least privilege?",
+    "options": [
+      "Assign an appropriate read-only or auditor role",
+      "Assign unrestricted admin access for convenience",
+      "Give the analyst the runtime TLS private key",
+      "Disable admin audit trails"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "PingFederate administrative RBAC separates observation from configuration privileges.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-023",
+    "track": "PFP-001",
+    "objective": "2.04",
+    "prompt": "Why is an expression-authoring permission often separated from general administrative capabilities?",
+    "options": [
+      "Expressions can introduce high-impact executable logic",
+      "The permission is required for OTP delivery",
+      "Expressions are needed to read SAML metadata only",
+      "It merely changes the theme color"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Fine-grained roles help control sensitive configuration features, including expression evaluation.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-024",
+    "track": "PFP-001",
+    "objective": "2.04",
+    "prompt": "A directory-backed administrator signs in but cannot rotate a certificate. What is a reasonable explanation?",
+    "options": [
+      "The application has no OAuth openid scope",
+      "The LDAP search base is always wrong",
+      "The service provider sent an unsolicited assertion",
+      "Their mapped administrative permissions lack key-management authority"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Authentication success does not prove authorization to manage cryptographic materials.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-025",
+    "track": "PFP-001",
+    "objective": "2.05",
+    "prompt": "A signing certificate is nearing expiry. Which preventative control most directly addresses it?",
+    "options": [
+      "Delete all SP connections",
+      "Configure certificate-expiration notifications through a publisher",
+      "Change the SAML NameID to email",
+      "Increase the access-token scope list"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Expiry alerts help rotate certificates before relying parties reject messages.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-026",
+    "track": "PFP-001",
+    "objective": "2.05",
+    "prompt": "Which operational signal is best suited to checking whether a runtime node responds to monitoring probes?",
+    "options": [
+      "A user's preferred language attribute",
+      "A runtime heartbeat or health endpoint",
+      "An IdP-initiated SSO bookmark alone",
+      "The SCIM group creation endpoint"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Health checks answer liveness questions; notifications report notable operational events.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-027",
+    "track": "PFP-001",
+    "objective": "2.05",
+    "prompt": "Your monitoring team needs an email warning about certificate expiration. What setup is generally necessary?",
+    "options": [
+      "Add a new SAML partner for each alert",
+      "Configure a notification publisher and associate relevant alert events",
+      "Disable all SMTP settings",
+      "Change the OIDC issuer claim to an email address"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Events need a delivery channel, such as a configured mail publisher.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-028",
+    "track": "PFP-001",
+    "objective": "2.06",
+    "prompt": "A team needs a portable copy of PingFederate configuration before a risky change. What should it create?",
+    "options": [
+      "A configuration archive or documented export",
+      "A copy of the browser's cache",
+      "A screenshot of the login page",
+      "A user access token"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Configuration archives are the supported unit for configuration backup and migration.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-029",
+    "track": "PFP-001",
+    "objective": "2.06",
+    "prompt": "Why is importing a PingFederate configuration archive a sensitive operation?",
+    "options": [
+      "It affects visual styling but not configuration",
+      "It can replace substantial existing server configuration",
+      "It has no operational impact",
+      "It only changes one end user's password"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Treat archive import as a managed change with review, backup and validation.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-030",
+    "track": "PFP-001",
+    "objective": "2.06",
+    "prompt": "Where should configuration backup retention be addressed?",
+    "options": [
+      "In the SAML Recipient field",
+      "In the OAuth code_challenge parameter",
+      "In a documented archival and retention plan",
+      "In the browser's autocomplete list"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Operational recovery requires reliable archives, retention and access controls.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-031",
+    "track": "PFP-001",
+    "objective": "2.07",
+    "prompt": "A script must automate PingFederate administration. Which endpoint family should it target?",
+    "options": [
+      "An LDAP modify request against the browser",
+      "The SP's Assertion Consumer Service for all edits",
+      "The administrative API on the management surface",
+      "The OAuth userinfo endpoint for cluster setup"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Administrative operations use the management API, not user-facing SSO endpoints.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-032",
+    "track": "PFP-001",
+    "objective": "2.07",
+    "prompt": "A load balancer checks whether a PingFederate runtime engine is responsive. Which endpoint category is appropriate?",
+    "options": [
+      "The SAML signing key export page",
+      "The runtime health or heartbeat endpoint",
+      "A partner's OAuth consent screen",
+      "The admin-console sign-in form"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Load balancers should probe the deployed runtime's documented health endpoint.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-033",
+    "track": "PFP-001",
+    "objective": "2.07",
+    "prompt": "A browser uses /idp/startSSO.ping. What type of operation does this start?",
+    "options": [
+      "A new JVM heap allocation",
+      "An LDAP database backup",
+      "An IdP-initiated SSO flow",
+      "A license renewal"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "PingFederate's SSO start endpoints trigger federation journeys rather than administrative maintenance.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-034",
+    "track": "PFP-001",
+    "objective": "2.08",
+    "prompt": "You need a publicly trusted HTTPS certificate for PingFederate. What is a proper CSR workflow?",
+    "options": [
+      "Generate a key pair and CSR, obtain CA signature, then import the signed certificate",
+      "Put the TLS private key in a SAML assertion",
+      "Send the private key to the CA for signing",
+      "Use an access token instead of a server certificate"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "A CSR lets a certificate authority attest to a public key without receiving the private key.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-035",
+    "track": "PFP-001",
+    "objective": "2.08",
+    "prompt": "A partner rejects newly signed SAML assertions after key rotation. What should be verified?",
+    "options": [
+      "The PingFederate UI font",
+      "The user's screen brightness",
+      "The LDAP password reset email template",
+      "The partner trusts the active signing certificate or key"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Federation signature verification depends on key trust and expected metadata.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-036",
+    "track": "PFP-001",
+    "objective": "2.08",
+    "prompt": "An outbound TLS call fails certificate-chain validation. What is a likely trust-store problem?",
+    "options": [
+      "A required CA or intermediate certificate is missing or untrusted",
+      "The browser has an invalid RelayState bookmark",
+      "The SAML response has a valid destination",
+      "An exclusive OAuth scope was requested"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "TLS chain validation requires trusted issuers, not merely a valid-looking leaf certificate.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-037",
+    "track": "PFP-001",
+    "objective": "2.09",
+    "prompt": "Many authentication adapters need the same enterprise directory. What is the maintainable configuration pattern?",
+    "options": [
+      "Duplicate a full LDAP server in each end user's browser",
+      "Put directory credentials in SAML RelayState",
+      "Convert LDAP accounts to JWT signing keys",
+      "Define a reusable LDAP data store and reference it from consumers"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Reusable data stores centralize connection details for dependent adapters and mappings.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-038",
+    "track": "PFP-001",
+    "objective": "2.09",
+    "prompt": "A newly configured JDBC data store cannot establish a connection despite correct credentials. What prerequisite might be missing?",
+    "options": [
+      "An IdP-initiated SLO endpoint",
+      "The SAML NameID format persistent",
+      "A passwordless passkey on the database admin",
+      "The matching JDBC driver library"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "JDBC connections need a compatible driver and correct URL/configuration.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-039",
+    "track": "PFP-001",
+    "objective": "2.09",
+    "prompt": "For LDAP high availability, which configuration is especially useful?",
+    "options": [
+      "Multiple reachable LDAP hosts with tested connection behavior",
+      "Disabling all TLS checks",
+      "Only increasing the length of user passwords",
+      "One hard-coded browser session cookie"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Redundant LDAP endpoints improve resilience when an upstream directory node fails.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-040",
+    "track": "PFP-001",
+    "objective": "2.10",
+    "prompt": "A login form needs to verify submitted passwords against LDAP. What is the relevant PingFederate component?",
+    "options": [
+      "A password credential validator used by a login adapter",
+      "A SAML SP connection alone",
+      "An OAuth access-token manager",
+      "A certificate signing request"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "A PCV performs credential validation; an adapter orchestrates the user-facing login interaction.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-041",
+    "track": "PFP-001",
+    "objective": "2.10",
+    "prompt": "Windows domain users should sign in silently from managed desktops. Which adapter approach is most relevant?",
+    "options": [
+      "Kerberos/SPNEGO integrated authentication",
+      "Reference ID exchange for every browser",
+      "The OAuth client-credentials grant",
+      "SAML artifact binding as the only login method"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Kerberos/SPNEGO can support integrated Windows authentication when client and server prerequisites are met.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-042",
+    "track": "PFP-001",
+    "objective": "2.10",
+    "prompt": "An application should exchange a short-lived identifier for user data over a secured back channel. Which integration approach fits?",
+    "options": [
+      "SAML certificate authority",
+      "Reference ID adapter",
+      "JDBC data store as the HTTP frontend",
+      "HTML Form adapter solely for rendering CSS"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "The Reference ID adapter pattern avoids exposing full identity payloads directly to the front channel.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-043",
+    "track": "PFP-001",
+    "objective": "2.11",
+    "prompt": "Investigators need records of administrator configuration actions. Which log category should they prioritize?",
+    "options": [
+      "Administrative audit or admin activity logging",
+      "A SAML metadata export",
+      "A random access token",
+      "Only browser developer-console warnings"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Administrator activity and runtime authentication transactions have different log purposes.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-044",
+    "track": "PFP-001",
+    "objective": "2.11",
+    "prompt": "A federation transaction failed after the browser returned from the IdP. Which telemetry is most relevant?",
+    "options": [
+      "An LDAP schema design document",
+      "Runtime transaction and audit logs",
+      "Only the operating system wallpaper",
+      "Only an HR employee directory export"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Transaction and audit events provide context for the actual federation flow.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-045",
+    "track": "PFP-001",
+    "objective": "2.11",
+    "prompt": "To increase application logging detail temporarily, what is the correct configuration concept?",
+    "options": [
+      "Remove every certificate from trust stores",
+      "Adjust the relevant logger levels with care and revert afterward",
+      "Change every SP entity ID",
+      "Increase the number of OAuth clients"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Logger categories and levels control diagnostic verbosity; excessive logging can expose sensitive details.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-046",
+    "track": "PFP-001",
+    "objective": "2.12",
+    "prompt": "An authentication tree branches based on network location before selecting an authentication method. What component best represents the branch?",
+    "options": [
+      "A policy selector",
+      "An access-token manager",
+      "A SAML assertion consumer",
+      "A TLS certificate authority"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Selectors route policy logic using context; adapters or identity providers then authenticate.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-047",
+    "track": "PFP-001",
+    "objective": "2.12",
+    "prompt": "Different authentication methods must produce the same downstream attributes. What supports normalization?",
+    "options": [
+      "One global browser cookie name",
+      "An authentication policy contract",
+      "An OAuth revocation endpoint",
+      "A PingDirectory replication agreement"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "The policy contract presents a consistent attribute set even when authentication paths differ.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-048",
+    "track": "PFP-001",
+    "objective": "2.12",
+    "prompt": "A policy first checks password login, then requires MFA for risky requests. What determines that step-up journey?",
+    "options": [
+      "The SAML Assertion Consumer Service alone",
+      "Only the signing certificate expiration date",
+      "The OAuth grant-type label by itself",
+      "Authentication-policy logic with appropriate conditions and branches"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Policy trees can coordinate primary and step-up factors based on decision points.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-049",
+    "track": "PFP-001",
+    "objective": "3.01",
+    "prompt": "Two SAML partners require different email claim names. Where is partner-specific shaping best handled?",
+    "options": [
+      "At the relevant connection-level attribute mapping",
+      "By changing all adapters for every partner",
+      "By editing the server's root CA certificate",
+      "By creating different Java runtime installations"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Connection mappings adapt the normalized identity information to each partner's contract.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-050",
+    "track": "PFP-001",
+    "objective": "3.01",
+    "prompt": "Why would a deployment use an authentication policy contract between adapters and connections?",
+    "options": [
+      "To replace OAuth token signatures",
+      "To store directory binaries",
+      "To avoid TLS certificate validation",
+      "To normalize attributes from varied sign-in sources"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "A shared contract decouples sign-in implementation from downstream partner-specific requirements.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-051",
+    "track": "PFP-001",
+    "objective": "3.01",
+    "prompt": "An adapter returns username and group information. What defines which attributes it exposes upstream?",
+    "options": [
+      "The user's OIDC nonce value",
+      "The adapter attribute contract",
+      "The runtime load balancer's health check",
+      "The session cookie's SameSite flag"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Adapter contracts describe the authentication attributes available for mapping.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-052",
+    "track": "PFP-001",
+    "objective": "3.02",
+    "prompt": "Which PingFederate start endpoint begins an IdP-initiated browser SSO journey?",
+    "options": [
+      "/idp/startSSO.ping",
+      "/as/token.oauth2",
+      "/pf-admin-api/v1/servers",
+      "/sp/startSLO.ping"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "The /idp/startSSO.ping endpoint initiates SSO from the IdP side.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-053",
+    "track": "PFP-001",
+    "objective": "3.02",
+    "prompt": "An IdP-initiated start URL needs to identify the target service provider. Which parameter is relevant?",
+    "options": [
+      "PartnerSpId",
+      "code_verifier",
+      "grant_type",
+      "client_secret"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "PartnerSpId selects the SP partner for an IdP-initiated flow.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-054",
+    "track": "PFP-001",
+    "objective": "3.02",
+    "prompt": "A user must land on a deep-linked page after starting PingFederate SSO. Which start-URL value commonly carries the target?",
+    "options": [
+      "certificate_serial",
+      "TargetResource",
+      "jvm-memory.options",
+      "ldap.password"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "TargetResource identifies the post-SSO destination for applicable start flows.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-055",
+    "track": "PFP-001",
+    "objective": "3.03",
+    "prompt": "An application sends a SAML AuthnRequest to its IdP. Which initiation model is this?",
+    "options": [
+      "SP-initiated SSO",
+      "OAuth client credentials",
+      "IdP-initiated unsolicited assertion",
+      "LDAP replication"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "An SP-initiated journey begins with the application's AuthnRequest.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-056",
+    "track": "PFP-001",
+    "objective": "3.03",
+    "prompt": "A corporate portal launches an app with a SAML assertion without the app first requesting one. What model is being used?",
+    "options": [
+      "Kerberos password reset",
+      "An OAuth authorization-code callback",
+      "IdP-initiated SSO",
+      "JDBC attribute mapping"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "IdP-initiated SSO can produce an unsolicited assertion initiated by the identity provider.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-057",
+    "track": "PFP-001",
+    "objective": "3.03",
+    "prompt": "A service provider requires every assertion to correspond to an AuthnRequest. Which design is appropriate?",
+    "options": [
+      "IdP-initiated unsolicited SSO by default",
+      "An OAuth refresh-token grant",
+      "SP-initiated SSO with request-response correlation",
+      "A directory export without SAML"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "SP initiation supports correlating the response to a specific request.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-058",
+    "track": "PFP-001",
+    "objective": "4.01",
+    "prompt": "A protected API receives an access token. Which PingFederate configuration may determine whether that token is opaque or JWT?",
+    "options": [
+      "The user's LDAP group display name",
+      "The SAML NameID format",
+      "The selected access token manager",
+      "The admin console theme"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Token managers define issuance characteristics such as reference versus self-contained tokens.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-059",
+    "track": "PFP-001",
+    "objective": "4.01",
+    "prompt": "An OAuth client is redirected to a URI the administrator never registered. What should be checked?",
+    "options": [
+      "The SAML artifact cache only",
+      "Certificate expiry notification schedule",
+      "PingDirectory database compaction",
+      "The client's registered redirect URIs"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Authorization servers enforce registered callback restrictions to prevent token/code redirection attacks.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-060",
+    "track": "PFP-001",
+    "objective": "4.01",
+    "prompt": "An OAuth client requests a permission it was not allowed. Which concept is being enforced?",
+    "options": [
+      "The OS process umask",
+      "Scope registration and client scope restrictions",
+      "SAML assertion encryption only",
+      "LDAP schema indexing"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Client permissions and registered scopes govern the requested access grants.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-061",
+    "track": "PFP-001",
+    "objective": "4.02",
+    "prompt": "A browser-based user-facing app needs a current recommended OAuth sign-in flow. Which is best?",
+    "options": [
+      "Resource-owner password grant as default",
+      "Implicit flow with tokens in URL fragments",
+      "Client credentials acting as a user",
+      "Authorization code with PKCE"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Authorization code with PKCE is preferred for public clients and modern user-facing authorization flows.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-062",
+    "track": "PFP-001",
+    "objective": "4.02",
+    "prompt": "A scheduled backend job calls an API without any end-user interaction. Which grant is appropriate?",
+    "options": [
+      "Client credentials",
+      "SAML unsolicited assertion",
+      "Authorization code with browser redirect",
+      "Password reset grant"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Client credentials supports machine-to-machine access without impersonating an end user.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-063",
+    "track": "PFP-001",
+    "objective": "4.02",
+    "prompt": "A smart television cannot comfortably display a login form but can show a code. Which OAuth flow fits?",
+    "options": [
+      "Implicit grant only",
+      "LDAP password modify operation",
+      "Device authorization grant",
+      "SAML single logout"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Device authorization allows user verification on another device.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-064",
+    "track": "PFP-001",
+    "objective": "4.03",
+    "prompt": "An OIDC client requires extra identity claims in ID tokens. Which PingFederate feature should be configured?",
+    "options": [
+      "OIDC policy and claim fulfillment mapping",
+      "A certificate revocation list as user database",
+      "An OAuth revocation-only rule",
+      "An LDAP file-descriptor limit"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "OIDC policy management determines identity-claim content for client applications.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-065",
+    "track": "PFP-001",
+    "objective": "4.03",
+    "prompt": "Two relying parties need different custom identity claims. What is an appropriate design?",
+    "options": [
+      "Force the same unfiltered attributes to every app",
+      "Use client-specific OIDC policies or claim mappings as supported",
+      "Embed user passwords in the ID token",
+      "Disable issuer validation for one client"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "The ID-token claim contract should fit each client's information need and disclosure policy.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-066",
+    "track": "PFP-001",
+    "objective": "4.03",
+    "prompt": "Which item belongs to protocol validation rather than an optional human-profile claim mapping?",
+    "options": [
+      "Issuer, audience, signature and expiration checks",
+      "The user's favorite dashboard color",
+      "A custom display label for a help menu",
+      "An arbitrary nickname preference"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Protocol claims and signature checks are core ID-token trust requirements.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-067",
+    "track": "PFP-001",
+    "objective": "4.04",
+    "prompt": "A relying party wants an authoritative list of OIDC protocol endpoints and metadata. Where should it look?",
+    "options": [
+      "The IdP login page CSS",
+      "The provider's well-known discovery document",
+      "A SAML logout bookmark",
+      "A PingDirectory access log"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "OIDC discovery publishes provider metadata including endpoints and supported features.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-068",
+    "track": "PFP-001",
+    "objective": "4.04",
+    "prompt": "A client needs public signing keys to validate an issued ID token. What endpoint is relevant?",
+    "options": [
+      "The admin role editor",
+      "The license import endpoint",
+      "The LDAP password-change endpoint",
+      "The JWKS endpoint"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "JWKS publishes public keys for validating JSON Web Signatures; it must not publish private keys.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-069",
+    "track": "PFP-001",
+    "objective": "4.04",
+    "prompt": "An OIDC client needs fresh user claims after login and has a valid access token. Which endpoint is intended?",
+    "options": [
+      "SAML ArtifactResolution only",
+      "PingFederate license manager",
+      "Certificate request generation",
+      "UserInfo"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "OIDC UserInfo provides user claims to authorized callers presenting an appropriate access token.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-070",
+    "track": "PFP-001",
+    "objective": "4.05",
+    "prompt": "An application gets an OIDC ID token. Which validation must it perform before treating the token as an authenticated identity?",
+    "options": [
+      "Ignore who issued the token",
+      "Check signature, issuer, intended audience and lifetime",
+      "Assume any syntactically valid JWT is trusted",
+      "Use it as a password credential validator"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "An ID token is trustworthy only after protocol-specific validation against the expected provider and client.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-071",
+    "track": "PFP-001",
+    "objective": "4.05",
+    "prompt": "A user logs in to App A and later reaches App B without reentering credentials. What is enabling this OIDC SSO experience?",
+    "options": [
+      "App B automatically inherits App A's database",
+      "A usable authenticated session at the OpenID Provider",
+      "A shared JavaScript local variable across both sites",
+      "Any OAuth access token can authenticate any client"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "SSO commonly reuses a trusted provider session across participating relying parties.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-072",
+    "track": "PFP-001",
+    "objective": "4.05",
+    "prompt": "PingFederate needs to rely on an upstream OIDC provider. In that relationship, what role does PingFederate take toward the upstream system?",
+    "options": [
+      "A PingDirectory data backend",
+      "An OIDC relying party/client",
+      "An unrelated OAuth resource server by definition",
+      "The browser's DNS resolver"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "PingFederate can federate upstream, consuming a trusted OIDC identity response from another provider.",
+    "source": "official",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-M01",
+    "track": "PFP-001",
+    "objective": "2.08",
+    "prompt": "Select TWO checks that are important during PingFederate signing-key rotation.",
+    "options": [
+      "Verify the active certificate matches the configured connection",
+      "Confirm partners trust the new public signing key",
+      "Copy the private key into RelayState",
+      "Disable signature verification for all partners"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "why": "Signing-key rotation requires coordinated trust and configuration, not bypassing verification.",
+    "multi": true
+  },
+  {
+    "id": "PFP-001-M02",
+    "track": "PFP-001",
+    "objective": "4.02",
+    "prompt": "Select TWO recommended use cases or controls for an OAuth authorization-code flow.",
+    "options": [
+      "Give a public SPA a hardcoded client secret",
+      "Validate exact registered redirect URIs",
+      "Use PKCE with a public client",
+      "Put the access token in an unvalidated URL fragment"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "why": "Secure authorization-code flows protect code redemption and redirects.",
+    "multi": true
+  },
+  {
+    "id": "PFP-001-M03",
+    "track": "PFP-001",
+    "objective": "4.04",
+    "prompt": "Select TWO endpoints used by an OIDC client to validate an ID token and learn provider metadata.",
+    "options": [
+      "LDAP password-modify",
+      "JWKS",
+      "OIDC discovery",
+      "PingFederate license upload"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "why": "Discovery provides metadata; JWKS supplies public signature-verification keys.",
+    "multi": true
+  },
+  {
+    "id": "PFP-001-M04",
+    "track": "PFP-001",
+    "objective": "2.11",
+    "prompt": "Select TWO logs particularly useful when diagnosing runtime federation transactions.",
+    "options": [
+      "Operating-system wallpaper history",
+      "Transaction log",
+      "Browser bookmark file",
+      "Audit log"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "why": "Runtime event and transaction logging help correlate sign-in outcomes.",
+    "multi": true
+  },
+  {
+    "id": "PFP-001-M05",
+    "track": "PFP-001",
+    "objective": "2.12",
+    "prompt": "Select TWO elements that may belong in a PingFederate authentication policy tree.",
+    "options": [
+      "Context-based selector",
+      "Authentication adapter node",
+      "SAML XML schema compiler",
+      "LDAP database storage engine"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "why": "Trees combine authentication sources and routing logic.",
+    "multi": true
+  },
+  {
+    "id": "PFP-001-M06",
+    "track": "PFP-001",
+    "objective": "3.01",
+    "prompt": "Select TWO reasons for using an authentication policy contract.",
+    "options": [
+      "Normalize identity attributes from different sources",
+      "Reduce coupling between authentication methods and partners",
+      "Store OAuth client secrets in browser storage",
+      "Replace SAML signatures with plain text"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "why": "The policy contract is a stable interface between varied authentication sources and partner mappings.",
+    "multi": true
+  },
+  {
+    "id": "PFP-001-A001",
+    "track": "PFP-001",
+    "objective": "1.01",
+    "prompt": "A production team plans two PingFederate runtime nodes behind a load balancer and one admin console node. Which operational responsibility remains outside PingFederate itself?",
+    "options": [
+      "Serving federated protocol requests on the engines",
+      "Distributing SSO traffic across the runtime nodes",
+      "Replicating supported configuration to engine nodes",
+      "Evaluating authentication policies on engine nodes"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "PingFederate clusters do not distribute traffic automatically; an external load balancer handles SSO and SLO traffic.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_cluster_management.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A002",
+    "track": "PFP-001",
+    "objective": "1.01",
+    "prompt": "An engineer proposes placing the PingFederate console node in the same public load-balanced pool as engines. What is the best architecture review finding?",
+    "options": [
+      "Keep the console node outside the load-balanced runtime pool",
+      "Disable authentication policy evaluation on the console node",
+      "Make the console node the preferred target for every SSO request",
+      "Create a separate admin node per engine"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "A cluster has one console node; runtime engines should receive load-balanced user traffic.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_cluster_management.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A003",
+    "track": "PFP-001",
+    "objective": "1.01",
+    "prompt": "A firewall change allows runtime HTTPS to port 9031 but blocks all cluster peer communication. What risk remains despite a healthy login endpoint?",
+    "options": [
+      "Browser-based redirect URIs stop matching automatically",
+      "Users must authenticate through the admin API",
+      "Configuration replication and cluster membership can fail",
+      "Every OAuth access token immediately becomes unsigned"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Runtime HTTPS and cluster communications are separate network paths; peer connectivity is required for clustering.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/installing_and_uninstalling_pingfederate/pf_port_requirement.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A004",
+    "track": "PFP-001",
+    "objective": "1.02",
+    "prompt": "After modifying a listener option in run.properties on an engine, the administrator clicks Replicate Configuration. Why does the listener remain unchanged?",
+    "options": [
+      "The OAuth token manager overrides all engine properties",
+      "Runtime properties in run.properties are not replicated from the console",
+      "Replication only occurs after a successful SAML request",
+      "Runtime listeners are stored entirely in SAML metadata"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Server runtime properties are per-node files; change each engine and restart as required.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_config_pf_propert.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A005",
+    "track": "PFP-001",
+    "objective": "1.02",
+    "prompt": "A fresh PingFederate installation starts but the browser cannot connect to the administrative console. Which is the best first check?",
+    "options": [
+      "Confirm the administrative HTTPS listener and firewall separately from runtime ports",
+      "Generate a new SAML NameID before checking TCP connectivity",
+      "Enable the UserInfo endpoint on a resource server",
+      "Replace the OAuth scope map with a default scope"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Administrative and runtime listeners are distinct; verify which service and port are reachable first.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/installing_and_uninstalling_pingfederate/pf_port_requirement.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A006",
+    "track": "PFP-001",
+    "objective": "1.02",
+    "prompt": "A JVM update is planned for PingFederate. A colleague proposes choosing the newest JDK regardless of release. What should you do?",
+    "options": [
+      "Upgrade all SAML partners to the newest binding",
+      "Create an OAuth access token manager before updating Java",
+      "Disable TLS verification during startup",
+      "Check the documented PingFederate release and supported JVM compatibility first"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Runtime compatibility must be verified for the exact product release before a JVM change.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A007",
+    "track": "PFP-001",
+    "objective": "1.03",
+    "prompt": "In a new federation setup, a partner will send SAML assertions that your PingFederate consumes. Which federation role does PingFederate perform in that connection?",
+    "options": [
+      "Service provider for that inbound federation connection",
+      "Identity provider for the inbound assertion",
+      "OAuth authorization server for all SAML messages",
+      "LDAP password credential validator for the partner"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Receiving a SAML assertion from an external identity provider is the SP role in that connection; a deployment may support other roles too.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A008",
+    "track": "PFP-001",
+    "objective": "1.03",
+    "prompt": "A team wants PingFederate to authenticate internal users and issue SAML assertions to a SaaS application. Which role must be configured for that SAML use case?",
+    "options": [
+      "OAuth resource server validating a bearer token",
+      "Database acting as a password store",
+      "Identity provider for the SaaS service provider",
+      "Service provider consuming a SaaS assertion"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "PingFederate is the assertion issuer as IdP, and the SaaS app is the SP.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A009",
+    "track": "PFP-001",
+    "objective": "1.03",
+    "prompt": "During first-time configuration, an administrator cannot find a planned OAuth use case after selecting only SAML functionality. What should be checked?",
+    "options": [
+      "Whether the required PingFederate OAuth authorization server capability was enabled",
+      "Whether the browser permits third-party cookies for all domains",
+      "Whether the external SaaS application has a PingDirectory schema",
+      "Whether the engine's local audit log is full"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Enabled roles and feature configuration determine which OAuth functions can be configured.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_config_oauth_use_cases.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A010",
+    "track": "PFP-001",
+    "objective": "1.04",
+    "prompt": "A team restores a configuration archive from an older PingFederate version to a newer instance. Which concern is most appropriate?",
+    "options": [
+      "Assume older data never needs review after deployment",
+      "Verify compatibility and automatic data-upgrade preconditions before deployment",
+      "Assume all installed plugins are embedded and restored automatically",
+      "Expect the archive to update each engine's run.properties"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Importing can upgrade eligible archives, but dependencies, licensing and version constraints matter.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_importing_deploying_admin_console_configuration_data.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A011",
+    "track": "PFP-001",
+    "objective": "1.04",
+    "prompt": "An archive import fails with errors about missing token translator plugins. What is the safest operational action?",
+    "options": [
+      "Choose Force Import without reviewing the errors in production",
+      "Remove token-related configurations after deployment without backup",
+      "Restart the end-user browser to fetch the missing plugins",
+      "Install or reconcile required dependencies before deploying the archive"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Configuration archives can reference plugins and drivers missing on the destination system; review before forcing deployment.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_importing_deploying_admin_console_configuration_data.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A012",
+    "track": "PFP-001",
+    "objective": "1.04",
+    "prompt": "A rollback procedure includes only the admin configuration ZIP. Which statement is correct?",
+    "options": [
+      "It replaces external databases and identity records automatically",
+      "It automatically rolls back every load-balancer rule",
+      "A configuration archive is valuable but may not restore per-node files and external runtime state",
+      "It always restores the installed binaries and JVM"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Archive recovery does not replace a tested full rollback covering application binaries, properties and external dependencies.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_configuration_archive.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A013",
+    "track": "PFP-001",
+    "objective": "2.01",
+    "prompt": "An admin changes pf.console.authentication but sees no effect after saving. What action usually makes the changed property active?",
+    "options": [
+      "Restart PingFederate after updating the appropriate run.properties file",
+      "Replicate an OAuth client with matching redirect URIs",
+      "Reissue the SAML signing certificate and retest",
+      "Delete the audit log so it rereads its configuration"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "run.properties changes generally require a server restart; the configuration is file-based.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_config_pf_propert.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A014",
+    "track": "PFP-001",
+    "objective": "2.01",
+    "prompt": "A cluster replication completes successfully, but one engine is still using a stale runtime property. Why?",
+    "options": [
+      "Configuration archives cannot contain SAML connections",
+      "SAML metadata controls which JVM arguments are applied",
+      "run.properties is maintained locally on each engine and is not replicated",
+      "The OAuth introspection endpoint caches all properties"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Changes to local runtime properties must be managed on each applicable server.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_config_pf_propert.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A015",
+    "track": "PFP-001",
+    "objective": "2.01",
+    "prompt": "A security review requires auditing the configured HTTPS runtime listener for every engine. What is the relevant source of truth?",
+    "options": [
+      "The NameID field in a partner assertion",
+      "The persistent grant database alone",
+      "Each node's own runtime configuration properties and listener state",
+      "Only the most recently issued ID token"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Checking only the console is insufficient for per-engine listener configuration.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_config_pf_propert.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A016",
+    "track": "PFP-001",
+    "objective": "2.02",
+    "prompt": "PingFederate delegates administrative sign-in to LDAP. An administrator reports that repeated bad passwords are not locked by PingFederate itself. What explains this behavior?",
+    "options": [
+      "Account lockout enforcement belongs to the LDAP server in that configuration",
+      "The OAuth authorization endpoint performs account lockouts",
+      "PingFederate stores failed logins in a SAML assertion",
+      "LDAP sign-in automatically disables all account lockouts"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "PingFederate delegates LDAP admin password lockout controls to the LDAP server.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_enabling_ldap_auth.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A017",
+    "track": "PFP-001",
+    "objective": "2.02",
+    "prompt": "After configuring LDAP authentication for administrators, users can sign in but have no assigned admin privileges. What is the missing piece to inspect?",
+    "options": [
+      "The LDAP user/group to PingFederate administrative role assignments",
+      "The OAuth token expiration value",
+      "The SP's assertion consumer service URL",
+      "The OIDC UserInfo endpoint access-token format"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Authentication and authorization are separate: LDAP identities need administrative role mappings.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_enabling_ldap_auth.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A018",
+    "track": "PFP-001",
+    "objective": "2.02",
+    "prompt": "The administrative UI uses LDAP successfully but Admin API requests still use unexpected credentials. What should be checked?",
+    "options": [
+      "Whether runtime port 9031 is reachable",
+      "Whether the SAML IdP supports HTTP-Artifact binding",
+      "Whether browser cookies include the user's display name",
+      "The administrative API authentication setting separately from console authentication"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Admin API authentication is separately configurable, for example via pf.admin.api.authentication.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_enabling_ldap_auth.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A019",
+    "track": "PFP-001",
+    "objective": "2.03",
+    "prompt": "A restored instance can launch but a licensed feature is unavailable after importing configuration from another deployment. What is the first administrative check?",
+    "options": [
+      "Replace every access token with a JWT",
+      "Increase LDAP search size limits without checking the license",
+      "Confirm license authorization for the target instance and imported capabilities",
+      "Change every SAML connection to IdP initiated"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Imported configuration may reference features not permitted by the destination license.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_importing_deploying_admin_console_configuration_data.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A020",
+    "track": "PFP-001",
+    "objective": "2.03",
+    "prompt": "Before importing a production backup into staging, the team wants to avoid exposing secrets. Which is a critical precaution?",
+    "options": [
+      "Treat the configuration archive as sensitive because it can contain private key material",
+      "Assume the exported ZIP contains only public certificates",
+      "Publish the ZIP to the internal wiki without access controls",
+      "Use the ZIP as a browser download for test users"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Ping warns that configuration archives contain sensitive configuration including private keys.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_configuration_archive.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A021",
+    "track": "PFP-001",
+    "objective": "2.03",
+    "prompt": "An operator wants a backup that survives loss of all console and runtime servers. What is the appropriate approach?",
+    "options": [
+      "Rely only on a healthy engine without external backup",
+      "Save only a screenshot of the connections page",
+      "Assume load balancer rules rebuild directory data",
+      "Keep a protected recent configuration archive outside the failed environment and document other dependencies"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Configuration archives support recovery of a new console and replication to new engines.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_configuration_archive.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A022",
+    "track": "PFP-001",
+    "objective": "2.04",
+    "prompt": "An operations employee must view failures but should not be able to modify cryptographic material. What principle should guide admin role assignment?",
+    "options": [
+      "Use a SAML AttributeStatement as the only admin role control",
+      "Put the operator in every LDAP group to avoid authorization errors",
+      "Assign the minimum PingFederate administrative roles needed for the job",
+      "Give every operator full Admin and Crypto Admin roles to simplify access"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "PingFederate administrative role-based access should follow least privilege.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_enabling_ldap_auth.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A023",
+    "track": "PFP-001",
+    "objective": "2.04",
+    "prompt": "An administrator signs in to the UI using LDAP but cannot access a cryptographic operation. What should be reviewed before changing authentication?",
+    "options": [
+      "Whether the resource server returns an active token",
+      "Whether the SP changed its ACS URL",
+      "Whether a browser extension blocks JWKS",
+      "Whether their mapped administrative role permits the operation"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Valid authentication does not imply permission for every administrative task.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_enabling_ldap_auth.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A024",
+    "track": "PFP-001",
+    "objective": "2.04",
+    "prompt": "A scheduled API process needs administrative access to modify connections. Which review is most relevant?",
+    "options": [
+      "Only the runtime engine's SAML logout setting",
+      "Only whether token introspection returns active=true",
+      "API authentication plus the assigned roles and least-privilege scope",
+      "Only browser cookie expiration on the console node"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Admin API operations are subject to administrative authentication and role authorization.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_enabling_ldap_auth.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A025",
+    "track": "PFP-001",
+    "objective": "2.05",
+    "prompt": "Security wants records of authentication events rather than only server errors. Which PingFederate log is most directly intended for security auditing?",
+    "options": [
+      "admin-request.log",
+      "thread-pool-exhaustion-dump.log",
+      "audit.log",
+      "init.log"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "The security audit log includes selected SSO, SLO and OAuth runtime activity.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_security_audit_logging.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A026",
+    "track": "PFP-001",
+    "objective": "2.05",
+    "prompt": "A monitoring dashboard shows a spike in admin API changes but not runtime failures. Which log is best suited to verify API activity?",
+    "options": [
+      "provisioner.log",
+      "init.log",
+      "admin-api.log",
+      "runtime-request.log"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Administrative API operations are recorded separately in admin-api.log.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_log_files.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A027",
+    "track": "PFP-001",
+    "objective": "2.05",
+    "prompt": "An analyst must correlate multiple stages of one login across server and audit logs. Which field is especially useful?",
+    "options": [
+      "The JVM heap allocation in the SAML audience string",
+      "The user's OAuth display_name claim only",
+      "Transaction or tracking identifier shared across correlated log entries",
+      "The number of browser bookmarks open during login"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Ping logs support correlating events via transaction and tracking identifiers.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_security_audit_logging.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A028",
+    "track": "PFP-001",
+    "objective": "2.06",
+    "prompt": "A team exports PingFederate configuration and asks whether the ZIP is safe to email unencrypted. What is the correct answer?",
+    "options": [
+      "Yes; only public metadata is exported",
+      "Yes; HTTP Basic authentication automatically encrypts the ZIP",
+      "No; only because the ZIP omits SP connections",
+      "No; it can include private keys and sensitive configuration"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "The exported archive may carry private key material and must be protected.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_configuration_archive.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A029",
+    "track": "PFP-001",
+    "objective": "2.06",
+    "prompt": "After a data-center failure, only a fresh console node remains. Which recovery sequence matches the documented approach?",
+    "options": [
+      "Start engines first and wait for them to generate all SAML connections",
+      "Reissue user passwords and let browsers rebuild server configuration",
+      "Restore configuration exclusively by querying the UserInfo endpoint",
+      "Import a recent configuration archive on the new console and replicate it to new engines"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Backup archives can recover the console configuration and then be replicated to engine nodes.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_configuration_archive.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A030",
+    "track": "PFP-001",
+    "objective": "2.06",
+    "prompt": "An engineer plans to import configuration from another environment. Which side effect must be considered before deploying?",
+    "options": [
+      "Import and deployment overwrite existing configuration data",
+      "Import only adds missing adapters without touching existing data",
+      "Import always preserves every existing OAuth client secret",
+      "Import always refreshes engine run.properties automatically"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Deploying a configuration archive replaces existing administrative configuration; plan and back up accordingly.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_importing_deploying_admin_console_configuration_data.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A031",
+    "track": "PFP-001",
+    "objective": "2.07",
+    "prompt": "A PingFederate service call targets the administrative configuration API on the runtime listener. What is the likely architectural problem?",
+    "options": [
+      "The server lacks a SAML NameID mapping",
+      "The target needs an ID token rather than a client certificate",
+      "The connection must use IdP initiated SSO",
+      "Admin API and runtime management endpoints use different listener roles"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Administrative endpoints and runtime services are exposed separately and may use different ports and authentication.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/installing_and_uninstalling_pingfederate/pf_port_requirement.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A032",
+    "track": "PFP-001",
+    "objective": "2.07",
+    "prompt": "A resource server submits token introspection by GET and receives an unsupported-method response. What change aligns with PingFederate's endpoint contract?",
+    "options": [
+      "Send a GET request with the token in the fragment",
+      "Call /idp/userinfo.openid with no credentials",
+      "POST a SAML LogoutRequest to the admin API",
+      "Send a form-urlencoded POST to /as/introspect.oauth2"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "PingFederate token introspection accepts POST and expects the token in the form body.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/developers_reference_guide/pf_introspec_endpoint.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A033",
+    "track": "PFP-001",
+    "objective": "2.07",
+    "prompt": "A SPA tries to use the administrative API to initiate an end-user sign-in flow. Which interface is more appropriate for API-driven user interactions?",
+    "options": [
+      "The cluster replication status endpoint",
+      "The authentication API with configured authentication applications",
+      "The configuration archive import endpoint",
+      "The admin role-management endpoint"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "PingFederate's authentication API supports flow-driven end-user authentication interactions.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_authentication_applications_authentication_api.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A034",
+    "track": "PFP-001",
+    "objective": "2.08",
+    "prompt": "A SAML partner rotates the certificate it uses to sign messages. What should you update first to preserve trust?",
+    "options": [
+      "The HTML form adapter template alone",
+      "The signing certificate trusted in the relevant inbound partner connection",
+      "The OAuth access token lifetime",
+      "The LDAP admin password lockout count"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Signed SAML messages are verified against configured trusted signing material.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_config_auth_requirement_for_inbound_messag.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A035",
+    "track": "PFP-001",
+    "objective": "2.08",
+    "prompt": "An outbound assertion is signed with a private key and the SP requests validation material. What should be shared?",
+    "options": [
+      "The PingFederate private signing key in a ZIP",
+      "The console administrator's LDAP password",
+      "The user's access token manager secret",
+      "The relevant public signing certificate or metadata, never the private key"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "A partner validates signatures using trusted public key material; private keys remain protected.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_config_auth_requirement_for_inbound_messag.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A036",
+    "track": "PFP-001",
+    "objective": "2.08",
+    "prompt": "A SAML signature fails verification immediately after certificate rotation. Which check most directly tests the trust hypothesis?",
+    "options": [
+      "Reset user directory group memberships",
+      "Change the OAuth grant to client credentials",
+      "Compare the assertion-signing key with the certificate configured for verification",
+      "Increase all browser session idle timeouts"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "A trust mismatch between the signer and trusted verification certificate can cause signature validation failure.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_config_auth_requirement_for_inbound_messag.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A037",
+    "track": "PFP-001",
+    "objective": "2.09",
+    "prompt": "Users authenticate through an HTML Form Adapter backed by an LDAP store, but all password checks fail after changing directory credentials. Where should an admin inspect first?",
+    "options": [
+      "The OAuth UserInfo scope list",
+      "The external SP's artifact-resolution endpoint",
+      "The system's SAML issuer display name",
+      "The password credential validator and its datastore connection"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "A PCV checks credentials against a configured backing store; verify its connection and bind configuration.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_password_credential_validators.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A038",
+    "track": "PFP-001",
+    "objective": "2.09",
+    "prompt": "A user identity attribute is missing from outgoing SAML assertions despite successful sign-in. Where should the investigation move?",
+    "options": [
+      "Change runtime HTTPS port to the admin port",
+      "Disable all audit logging to improve throughput",
+      "Attribute source retrieval and the SAML connection's contract mapping",
+      "Reissue every password credential validator certificate"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Authentication success does not guarantee that the required attribute was retrieved and mapped into the outgoing assertion.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A039",
+    "track": "PFP-001",
+    "objective": "2.09",
+    "prompt": "An LDAP connection works for some users but not others due to a narrow search base. Which element is most likely misconfigured?",
+    "options": [
+      "The SP response binding only",
+      "The configuration archive extension",
+      "The LDAP datastore search base or filter used by the relevant lookup",
+      "The JWT signing algorithm chosen for UserInfo"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Directory queries can fail to locate users if the search root or filter excludes their entries.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_password_credential_validators.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A040",
+    "track": "PFP-001",
+    "objective": "2.10",
+    "prompt": "An HTML Form Adapter accepts credentials but a new LDAP-backed PCV fails validation for every user. Which dependency should be checked?",
+    "options": [
+      "The SAML connection's single logout service",
+      "The console node's cluster name only",
+      "The adapter's selected PCV instance and PCV datastore connection",
+      "The client's OAuth token signature type"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "The HTML Form Adapter delegates password checking to configured PCV instances.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_password_credential_validators.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A041",
+    "track": "PFP-001",
+    "objective": "2.10",
+    "prompt": "A team configures two PCV instances in an adapter. The first cannot authenticate a user. According to the documented behavior, what can happen next?",
+    "options": [
+      "The SP automatically reissues an IdP assertion",
+      "PingFederate converts the password into an access token",
+      "The browser must first fetch a JWKS",
+      "The adapter can try the next configured PCV instance"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "PingFederate can try additional PCVs configured for an adapter when one fails.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_password_credential_validators.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A042",
+    "track": "PFP-001",
+    "objective": "2.10",
+    "prompt": "A login requires a sequence of password authentication followed by MFA. Which configuration structure best models this requirement?",
+    "options": [
+      "A SAML attribute contract without authentication steps",
+      "An OAuth scope group used as a password credential validator",
+      "An authentication policy path chaining the relevant authentication sources",
+      "A single LDAP search filter with a second password condition"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Authentication policy trees control ordered authentication sources and branching.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_authentication_policies.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A043",
+    "track": "PFP-001",
+    "objective": "2.11",
+    "prompt": "An SSO flow returns an ambiguous server-side error. Which evidence is the strongest initial pair?",
+    "options": [
+      "Only the user's desktop wallpaper and browser version",
+      "Only the list of available OAuth scopes",
+      "Only an exported private signing key",
+      "server.log plus a redacted HTTP trace showing the request chain"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Ping recommends server.log and an HTTP trace for initial diagnosis; keep secrets out of shared traces.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_log_files.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A044",
+    "track": "PFP-001",
+    "objective": "2.11",
+    "prompt": "A security auditor wants one record per authentication-related transaction and a correlation ID. Which artifact is most relevant?",
+    "options": [
+      "The default LDAP schema file",
+      "The load balancer's CSS asset list",
+      "audit.log with transaction or tracking fields",
+      "An access token manager description"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "The audit log captures selected identity transactions and supports correlation fields.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_security_audit_logging.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A045",
+    "track": "PFP-001",
+    "objective": "2.11",
+    "prompt": "A user reports an issue before PingFederate finishes starting; there are only Jetty startup messages. Which file most likely contains them?",
+    "options": [
+      "runtime-api.log",
+      "provisioner-audit.log",
+      "init.log",
+      "audit.log"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "init.log captures Jetty messages before PingFederate startup completes.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_log_files.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A046",
+    "track": "PFP-001",
+    "objective": "2.12",
+    "prompt": "An authentication policy selects a password adapter and then MFA. A failed password must stop the journey. Where should the failure branch lead?",
+    "options": [
+      "To an SSO attribute mapping without identity",
+      "An explicit failure or rejection path, not the MFA success path",
+      "To the MFA success path to avoid prompting twice",
+      "To a UserInfo call that bypasses authentication"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Authentication policies branch on successful and failed results; a failed first factor must not produce a successful flow.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_config_rules_auth_policies.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A047",
+    "track": "PFP-001",
+    "objective": "2.12",
+    "prompt": "A policy needs different authentication paths for internal versus external IP addresses. Which component is designed to evaluate the condition?",
+    "options": [
+      "An audit log delivery rule",
+      "An authentication selector used within the policy tree",
+      "A NameID format on the SP connection",
+      "An OAuth refresh token store"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Selectors evaluate contextual conditions that determine the subsequent policy route.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_authentication_policies.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A048",
+    "track": "PFP-001",
+    "objective": "2.12",
+    "prompt": "Two ordered rules match an attribute in an authentication policy. Which rule applies?",
+    "options": [
+      "The last matching rule regardless of order",
+      "Both rules always execute in parallel",
+      "The rule with the most SAML attributes always wins",
+      "The first matching rule in the evaluated list"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "PingFederate authentication policy rules use first-match behavior.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_config_rules_auth_policies.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A049",
+    "track": "PFP-001",
+    "objective": "3.01",
+    "prompt": "The same login methods must feed several partners with stable identity attributes. What configuration reduces coupling?",
+    "options": [
+      "A dedicated JVM for each signing certificate",
+      "A reusable authentication policy contract with mapped attributes",
+      "A separate duplicated LDAP store for every partner",
+      "An OAuth access token stored in a SAML NameID"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Policy contracts normalize attributes from different authentication sources for downstream use.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_authentication_policies.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A050",
+    "track": "PFP-001",
+    "objective": "3.01",
+    "prompt": "A new attribute appears in LDAP but never reaches the relying party after a valid sign-in. What should be verified?",
+    "options": [
+      "That the partner disabled all XML signatures",
+      "That PingFederate has no cluster engine nodes",
+      "That the browser's certificate cache was cleared",
+      "That the attribute is retrieved and mapped through the relevant contract to the connection"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Source attributes must be explicitly supplied and mapped into the applicable SSO contract.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A051",
+    "track": "PFP-001",
+    "objective": "3.01",
+    "prompt": "An authentication policy ends without the expected policy contract. A partner requires a claim provided through that contract. Which fix best addresses the missing data?",
+    "options": [
+      "Modify the console administrator's password policy",
+      "Replace the service provider's SSL server certificate",
+      "End the appropriate policy path with the contract and configure the downstream mapping",
+      "Enable the default OAuth refresh token type"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "A policy contract provides a reusable interface of attributes to downstream connection mapping.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_authentication_policies.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A052",
+    "track": "PFP-001",
+    "objective": "3.02",
+    "prompt": "A SAML service provider posts a SAMLResponse to the wrong address after metadata was changed. Which configuration should you compare first?",
+    "options": [
+      "The LDAP administrative role names",
+      "The assertion consumer service (ACS) location and applicable binding",
+      "The OAuth token introspection Content-Type",
+      "The PingFederate Java memory limit"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "A SAML SP receives responses at its configured ACS endpoint; address and binding must align.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A053",
+    "track": "PFP-001",
+    "objective": "3.02",
+    "prompt": "A browser starts IdP-initiated SSO but the partner expects an AuthnRequest reference. What is the key protocol distinction?",
+    "options": [
+      "Every IdP-initiated session requires a refresh token",
+      "The IdP must always call the UserInfo endpoint first",
+      "The browser must authenticate to the administrative console",
+      "IdP-initiated SSO need not start with an SP AuthnRequest"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "SP-initiated flow begins with an SP request, whereas IdP-initiated flow is started by the identity provider.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A054",
+    "track": "PFP-001",
+    "objective": "3.02",
+    "prompt": "A SAML message arrives but verification fails because the issuer does not match the configured partner. Which identifier should you inspect?",
+    "options": [
+      "The SAML issuer/entity ID and corresponding partner connection",
+      "The runtime engine's load-balancer health check path",
+      "The OIDC code challenge method",
+      "The LDAP password lockout threshold"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Issuer identity and connection trust must match the expected SAML partner.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_config_auth_requirement_for_inbound_messag.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A055",
+    "track": "PFP-001",
+    "objective": "3.03",
+    "prompt": "A partner asks why a login is successful only when launched from the SP portal. Which difference should be investigated?",
+    "options": [
+      "The UserInfo endpoint's GET method",
+      "SP-initiated versus IdP-initiated connection settings and required request context",
+      "OAuth refresh token rotation on the SPA",
+      "JDBC password hashing for all directory users"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "SP-initiated SSO provides an AuthnRequest context; IdP-initiated SSO follows a different entry path.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A056",
+    "track": "PFP-001",
+    "objective": "3.03",
+    "prompt": "An SP wants to request a specific authentication context using SAML. Which initiation path can carry that request?",
+    "options": [
+      "An OAuth client_credentials token request",
+      "An LDAP search response without federation context",
+      "An SP-generated AuthnRequest in SP-initiated SSO",
+      "A browser bookmark that only opens the IdP dashboard"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "An SP AuthnRequest can convey requirements absent from a plain IdP launch link.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A057",
+    "track": "PFP-001",
+    "objective": "3.03",
+    "prompt": "An SP reports an InResponseTo mismatch when parsing a response. Which feature of the flow is relevant?",
+    "options": [
+      "The user must be added to the Console Admin role",
+      "The SAML response must correlate to the outstanding SP-initiated request where required",
+      "The access token must have scope=openid",
+      "The server's LDAP password needs resetting"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "SP-initiated requests can be correlated to responses using request identifiers.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A058",
+    "track": "PFP-001",
+    "objective": "4.01",
+    "prompt": "An OAuth API receives a correctly signed ID token but rejects it as an API credential. What is the fundamental mistake?",
+    "options": [
+      "OIDC never uses OAuth access tokens",
+      "An ID token authenticates to the client; the API should accept an appropriate access token",
+      "Any signed token can be used as an access token",
+      "The resource server should require a SAML AuthnRequest"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "An ID token has a different audience and purpose from an OAuth access token.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_config_oauth_use_cases.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A059",
+    "track": "PFP-001",
+    "objective": "4.01",
+    "prompt": "A resource server validates a token by calling introspection and receives active:false. What conclusion is justified?",
+    "options": [
+      "The PingFederate signing certificate has expired",
+      "The client must switch from authorization code to password grant",
+      "The authorization server does not consider that token active for this request",
+      "The user has never signed in anywhere"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "The active flag speaks to token status, not every possible reason for it.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/developers_reference_guide/pf_introspec_endpoint.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A060",
+    "track": "PFP-001",
+    "objective": "4.01",
+    "prompt": "A scope is registered but never appears in the access token as expected. Which mapping concern should you investigate?",
+    "options": [
+      "The relevant OAuth scope configuration and token attribute/contract mapping",
+      "Only the server's admin port number",
+      "Only the user's password complexity rules",
+      "Only the SAML SP-initiated launch URL"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "OAuth scopes and access token mapping are separately configured concerns.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_config_oauth_use_cases.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A061",
+    "track": "PFP-001",
+    "objective": "4.02",
+    "prompt": "A browser-based public client cannot safely store a long-lived client secret. Which OAuth flow pattern is usually the appropriate foundation?",
+    "options": [
+      "Implicit grant with access token in URL fragment as the preferred modern pattern",
+      "Authorization code flow with PKCE",
+      "Client credentials using a secret embedded in frontend JavaScript",
+      "Resource owner password grant with a shared root account"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "For public clients, authorization code with PKCE avoids requiring a client secret in the browser and mitigates code interception.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_config_oauth_use_cases.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A062",
+    "track": "PFP-001",
+    "objective": "4.02",
+    "prompt": "A background integration has no end-user context and needs a service-to-service token. Which grant is most suitable?",
+    "options": [
+      "SAML browser SSO",
+      "OIDC implicit hybrid login",
+      "Client credentials",
+      "Authorization code with user login"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Client credentials is appropriate for a confidential machine identity with no interactive user.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_config_oauth_use_cases.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A063",
+    "track": "PFP-001",
+    "objective": "4.02",
+    "prompt": "A backend receives an authorization code intended for one redirect URI but attempts redemption using another. Which check commonly prevents the exchange?",
+    "options": [
+      "The LDAP group names on the console",
+      "Authorization request and token exchange redirect URI consistency",
+      "The browser's default language",
+      "The SAML assertion's FriendlyName values"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "The redirect URI is part of the code authorization binding and must match as required.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_config_oauth_use_cases.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A064",
+    "track": "PFP-001",
+    "objective": "4.03",
+    "prompt": "An OIDC client has a valid login but needs a custom profile field in the ID token. Where should the administrator focus?",
+    "options": [
+      "The cluster engine memory tuning only",
+      "An LDAP admin role binding",
+      "The OIDC policy and claim/attribute mapping for the client",
+      "A SAML SP attribute contract only"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "OIDC claims are mapped using an OpenID Connect policy and configured attribute sources.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_config_oauth_use_cases.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A065",
+    "track": "PFP-001",
+    "objective": "4.03",
+    "prompt": "An OIDC client requests only an OAuth resource scope and receives no ID token. What request element is typically missing?",
+    "options": [
+      "The administrative role called Crypto Admin",
+      "The openid scope that indicates an OIDC authentication request",
+      "A SAML artifact binding",
+      "The introspection endpoint resource-server credential"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "OIDC authentication requests use the openid scope; ordinary OAuth scopes alone are not equivalent.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_config_oauth_use_cases.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A066",
+    "track": "PFP-001",
+    "objective": "4.03",
+    "prompt": "The client must verify that an ID token was issued for itself, not another application. Which claim is central?",
+    "options": [
+      "aud (audience)",
+      "locale",
+      "picture",
+      "updated_at"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "A client checks ID token audience against its client ID along with issuer, expiry and signature.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_jwks_endpoint.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A067",
+    "track": "PFP-001",
+    "objective": "4.04",
+    "prompt": "An API needs to ask PingFederate whether a bearer token remains active. Which endpoint is designed for that server-to-server check?",
+    "options": [
+      "/sp/startSSO.ping",
+      "/as/introspect.oauth2",
+      "/idp/userinfo.openid",
+      "/pf-ws/authn/flows/{flowId}"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Introspection provides token active-status and optional attributes to a resource server.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/developers_reference_guide/pf_introspec_endpoint.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A068",
+    "track": "PFP-001",
+    "objective": "4.04",
+    "prompt": "A client already has a valid OIDC access token and wants user profile claims. Which endpoint is intended for that request?",
+    "options": [
+      "/pingfederate/app",
+      "/idp/userinfo.openid",
+      "/as/introspect.oauth2",
+      "/sp/startSSO.ping"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "UserInfo returns permitted user claims based on the bearer token and applicable OIDC policy.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/developers_reference_guide/pf_userinfo_endpoint.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A069",
+    "track": "PFP-001",
+    "objective": "4.04",
+    "prompt": "A relying party sees an unfamiliar kid in a newly signed JWT. Where should it obtain the matching public key?",
+    "options": [
+      "The cluster engine's runtime-request.log",
+      "The issuer's JWKS endpoint",
+      "A password credential validator",
+      "The SAML ACS address"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "The JWKS endpoint publishes suitable public keys and kid identifiers for signature validation.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_jwks_endpoint.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A070",
+    "track": "PFP-001",
+    "objective": "4.05",
+    "prompt": "A client verifies an ID token signature but never checks its iss value. What trust control is missing?",
+    "options": [
+      "Trust every identity provider with the same algorithm",
+      "Use only the HTML form adapter to parse the JWT",
+      "Verify issuer matches the trusted OpenID Provider configuration",
+      "Replace the ID token with the refresh token"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "The issuer claim identifies the token authority and must match the expected trusted provider.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_jwks_endpoint.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A071",
+    "track": "PFP-001",
+    "objective": "4.05",
+    "prompt": "A client accepts an OIDC login even when the ID token has expired. Which validation rule was skipped?",
+    "options": [
+      "Check token expiry (exp) and relevant clock conditions",
+      "Check SAML ACS endpoint naming",
+      "Check the OAuth token's display name",
+      "Check whether the client supports client_credentials"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "ID tokens must be evaluated for temporal validity as well as signature, issuer and audience.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_jwks_endpoint.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-A072",
+    "track": "PFP-001",
+    "objective": "4.05",
+    "prompt": "During OIDC code flow, the returned nonce does not match the one sent by the client. Which response is safest?",
+    "options": [
+      "Rewrite nonce in the browser and keep the session",
+      "Use the nonce as the API access token",
+      "Reject the authentication response and investigate the unexpected nonce",
+      "Accept the token because its signature alone is valid"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "A requested OIDC nonce binds the authentication result to the client transaction and must be validated appropriately.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_config_oauth_use_cases.html",
+    "difficulty": "scenario",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H001",
+    "track": "PFP-001",
+    "objective": "1.01",
+    "prompt": "A change plan adds a second PingFederate console node to improve user-facing SSO capacity. Which alternative directly addresses the stated capacity problem?",
+    "options": [
+      "Add runtime engine nodes and adjust external load balancing while retaining the supported console topology",
+      "Place both console nodes in the runtime load-balancer pool and suppress engine health checks",
+      "Increase the admin API rate limit while keeping runtime capacity unchanged",
+      "Replicate audit logging configuration more frequently without adding engines"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Runtime engines handle federation requests; adding console nodes is not the mechanism for scaling user SSO traffic.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_cluster_management.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H002",
+    "track": "PFP-001",
+    "objective": "1.02",
+    "prompt": "A Linux engine starts locally but is unreachable via the published SSO URL. A TCP connection to the engine's configured runtime port succeeds from inside the cluster. What should you investigate next?",
+    "options": [
+      "The SP attribute contract's memberOf claim",
+      "The OAuth grant contract for persistent grants",
+      "The XML signature digest algorithm in a previously successful assertion",
+      "The external load balancer or proxy routing and published runtime endpoint configuration"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "A healthy local engine port narrows suspicion to routing, proxy and public endpoint configuration before changing authentication logic.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/installing_and_uninstalling_pingfederate/pf_port_requirement.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H003",
+    "track": "PFP-001",
+    "objective": "1.03",
+    "prompt": "An integration's security questionnaire says PingFederate must consume an assertion issued by the external partner and then provide its own session to local applications. Which design assumption should be challenged?",
+    "options": [
+      "That PingFederate will need to map subject identifiers",
+      "That the integration should validate issuer and signature",
+      "That PingFederate must be an IdP on the inbound partner connection",
+      "That the partner must publish signing-key information"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "When receiving an external partner assertion, PingFederate acts as SP on the incoming federation connection, even if it acts as IdP elsewhere.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H004",
+    "track": "PFP-001",
+    "objective": "1.04",
+    "prompt": "An archive deployment succeeded, but custom plugin classes fail to load at startup after migration. Which verification would have caught this before cutover?",
+    "options": [
+      "Compare required plugins and drivers in the archive with those installed in the destination runtime",
+      "Compare only the number of OAuth scopes before and after migration",
+      "Verify the ZIP filename ends with .zip before importing",
+      "Validate only console administrator account names after migration"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Archive import may report missing plugins or drivers; those libraries must be installed and tested separately.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_importing_deploying_admin_console_configuration_data.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H005",
+    "track": "PFP-001",
+    "objective": "2.01",
+    "prompt": "A node's HTTPS listener configuration remains stale after a console replication. Which change procedure is appropriate?",
+    "options": [
+      "Edit the runtime node's run.properties, restart that node safely, and retest listener reachability",
+      "Repeat SAML metadata refresh because run.properties lives in partner metadata",
+      "Change the OIDC client application's UserInfo policy and wait for a replication poll",
+      "Rotate the IdP signing key because it controls the runtime port"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Local runtime configuration requires per-node maintenance; cluster replication of console-managed configuration will not update that file.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_config_pf_propert.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H006",
+    "track": "PFP-001",
+    "objective": "2.02",
+    "prompt": "A directory team enforces account lockout centrally, while PingFederate authenticates admin users with LDAP. Which system should own the failed-attempt lockout control?",
+    "options": [
+      "The PingFederate runtime engine's session timeout",
+      "An OAuth client scope mapping to an administrative group",
+      "The configured LDAP directory's account-lockout policy",
+      "A SAML SP connection's authorization policy"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "PingFederate LDAP administrative authentication relies on directory-side lockout enforcement.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_enabling_ldap_auth.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H007",
+    "track": "PFP-001",
+    "objective": "2.03",
+    "prompt": "During a recovery rehearsal, a configuration archive imports with an error involving a product feature not licensed on the destination. Which conclusion is safest?",
+    "options": [
+      "Signature validation can be disabled temporarily to bypass license checks",
+      "Only the browser cache is stale because archives cannot contain feature settings",
+      "Successful file transfer does not imply feature authorization; reconcile target licensing before enabling the configuration",
+      "An OAuth grant automatically makes all product features available"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Archive import can detect licensing mismatches; treat them as deployment prerequisites.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_importing_deploying_admin_console_configuration_data.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H008",
+    "track": "PFP-001",
+    "objective": "2.04",
+    "prompt": "An automation identity successfully authenticates to the PingFederate Admin API but receives an authorization failure when modifying a sensitive crypto object. Which change is most defensible?",
+    "options": [
+      "Clear all signing keys and regenerate them before another attempt",
+      "Confirm the specific role required, seek approved least-privilege assignment, and avoid broadening unrelated permissions",
+      "Move the API call to the runtime UserInfo endpoint and preserve the payload",
+      "Give every API principal all administrative roles so no future operation fails"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "API authentication success alone does not grant every administrative privilege; role assignment is the relevant boundary.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_enabling_ldap_auth.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H009",
+    "track": "PFP-001",
+    "objective": "2.05",
+    "prompt": "A compliance dashboard receives HTTP logs but cannot distinguish which login transaction created a session. What addition would improve investigations?",
+    "options": [
+      "Reduce session idle timeouts until a single request maps to each user",
+      "Use only the port number as a transaction identifier",
+      "Map identity group names into the TLS handshake",
+      "Include transaction or tracking identifiers and relevant audit events rather than treating each HTTP request as an independent login"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Correlation IDs and security audit events link a multi-step sign-in into one investigation.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_security_audit_logging.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H010",
+    "track": "PFP-001",
+    "objective": "2.06",
+    "prompt": "An operator suggests importing yesterday's archive directly into a working production console to recover one accidental change. What must be considered first?",
+    "options": [
+      "The archive deployment can overwrite all current configuration changes made since the backup",
+      "A configuration archive only restores the one modified connection",
+      "An archive import safely merges only missing keys by default",
+      "Archive import is read-only unless the PingFederate runtime server is offline"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Configuration imports are destructive to existing configuration; plan the recovery scope and preserve current state.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_importing_deploying_admin_console_configuration_data.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H011",
+    "track": "PFP-001",
+    "objective": "2.07",
+    "prompt": "A team has two correct credentials: one for the administrative API and another for a resource-server token validation client. They send a POST to introspection with the admin API credentials and receive a client authorization error. What should be reviewed?",
+    "options": [
+      "The credentials and client authorization configured for the token introspection caller",
+      "The console's LDAP administrator authorization policy alone",
+      "The SAML NameID format advertised to the browser",
+      "The native admin console login form's CSS settings"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Introspection is a runtime resource-server client operation, distinct from administrative configuration API authentication.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/developers_reference_guide/pf_introspec_endpoint.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H012",
+    "track": "PFP-001",
+    "objective": "2.08",
+    "prompt": "After a partner certificate rotation, outbound SAML assertions continue to be signed correctly but incoming partner-signed requests fail verification. Which key material must be investigated?",
+    "options": [
+      "PingFederate's own private key used to sign outgoing assertions only",
+      "The JVM TLS truststore exclusively, ignoring SAML signature settings",
+      "The access token signing key selected by the OIDC policy",
+      "The partner's public signing certificate trusted by the inbound connection"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Inbound message signature trust and outbound local signing are different keys and trust decisions.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_config_auth_requirement_for_inbound_messag.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H013",
+    "track": "PFP-001",
+    "objective": "2.09",
+    "prompt": "An LDAP group lookup returns expected groups, but partner responses omit them when a specific adapter is used. Which debugging path isolates the defect?",
+    "options": [
+      "Restart the authorization server to force UserInfo claims to be copied to SAML",
+      "Regenerate the partner's signing key because group membership is not a JWT",
+      "Trace the selected authentication source through policy/adapter contracts to the partner's attribute mapping",
+      "Increase LDAP connection pool size despite successful lookups"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Follow data lineage from source to contract to outgoing mapping; do not alter unrelated trust controls.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_authentication_policies.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H014",
+    "track": "PFP-001",
+    "objective": "2.10",
+    "prompt": "Two HTML Form Adapter instances use the same PCV, but only one fails after a refactor. What is the best initial comparison?",
+    "options": [
+      "Only the registered OAuth clients, because adapters cannot differ",
+      "Only the global license file, because one adapter cannot have distinct behavior",
+      "Each adapter's PCV selection, contract mappings, and authentication policy placement",
+      "Only the directory server's TLS certificate expiry, because both adapters must behave identically"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Even with a shared PCV, adapter configuration and policy placement can differ and cause instance-specific failures.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_password_credential_validators.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H015",
+    "track": "PFP-001",
+    "objective": "2.11",
+    "prompt": "A support ticket contains a user email and the time of a failed SSO transaction, but the UI error is generic. Which investigation order limits unnecessary secret exposure?",
+    "options": [
+      "Request the user's password and bearer token to replay production SSO",
+      "Export every private key so signatures can be checked locally",
+      "Disable runtime logging and rely on memory of the failure",
+      "Locate correlated runtime and server events by timestamp/tracking ID, then use a redacted HTTP trace if needed"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Correlated logs and sanitized traces usually isolate the failing layer without exposing credentials.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_log_files.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H016",
+    "track": "PFP-001",
+    "objective": "2.12",
+    "prompt": "An authentication selector's No branch leads directly to the policy contract while the Yes branch requires MFA. A policy requirement says all remote users must receive MFA. Which test is most important?",
+    "options": [
+      "Check only the number of configured LDAP datastores",
+      "Verify all OAuth clients request openid regardless of SAML use",
+      "Confirm that the SPF DNS record contains the IdP hostname",
+      "Prove the remote-network selector result and verify that its branch cannot complete without MFA"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "The condition-to-branch mapping determines whether MFA is actually enforced on the required users.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_config_rules_auth_policies.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H017",
+    "track": "PFP-001",
+    "objective": "3.01",
+    "prompt": "Two partners consume identical authentication results but require different outgoing attribute names. Which design minimizes duplication?",
+    "options": [
+      "Reuse a policy contract to normalize source attributes and map each partner's SP connection contract separately",
+      "Duplicate password credential validators and directory accounts per partner",
+      "Embed all partner attribute names in run.properties on each engine",
+      "Require different Java versions for each partner's SAML responses"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "A stable internal contract can be mapped differently for each relying-party integration.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_authentication_policies.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H018",
+    "track": "PFP-001",
+    "objective": "3.02",
+    "prompt": "A SAML response is signed and contains a valid audience but is posted to a disabled or incorrect ACS URL. Which outcome is most likely without fixing the endpoint?",
+    "options": [
+      "The SP fails to consume the response even though signature and audience checks might be valid",
+      "PingFederate automatically converts the response into an OAuth authorization code",
+      "The browser repairs the ACS location using the SAML issuer",
+      "The LDAP PCV silently forwards the response to the right address"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Trust checks cannot compensate for sending the response to the wrong consumer endpoint.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H019",
+    "track": "PFP-001",
+    "objective": "3.03",
+    "prompt": "An SP rejects an SSO response as unsolicited. The connection works when its own button initiates authentication. Which difference best explains the behavior?",
+    "options": [
+      "The password credential validator could not reach LDAP",
+      "The admin console has not replicated OAuth client descriptions",
+      "The IdP-initiated response lacks the AuthnRequest correlation expected by this SP configuration",
+      "The ID token requires a code_verifier that was not sent"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "The SP may require responses that correlate to requests it initiated, so the two entry paths need separate configuration and testing.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H020",
+    "track": "PFP-001",
+    "objective": "4.01",
+    "prompt": "A developer wants to use an access token to identify the signed-in user in the browser UI because it contains a sub value. What is the primary design concern?",
+    "options": [
+      "An access token's intended consumer and semantics differ from an ID token meant for the client",
+      "The presence of sub always makes it an ID token",
+      "An access token can never be a JWT",
+      "The UserInfo endpoint is only used by SAML assertions"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Use the token appropriate to its audience and purpose; claims alone do not change its type.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_config_oauth_use_cases.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H021",
+    "track": "PFP-001",
+    "objective": "4.02",
+    "prompt": "A public web client presents an authorization code without its PKCE verifier. The redirect URI is otherwise correct. What should a properly configured authorization server do?",
+    "options": [
+      "Accept a plain client ID as a substitute for code_verifier",
+      "Reject code redemption when the required PKCE verification fails",
+      "Issue an ID token if openid was requested even though code redemption fails",
+      "Replace the missing verifier with the registered redirect URI"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "PKCE ties the authorization code to the client that initiated the request and prevents unauthorized redemption.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_config_oauth_use_cases.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H022",
+    "track": "PFP-001",
+    "objective": "4.03",
+    "prompt": "A client requests profile scope under OIDC and receives a valid ID token without the expected profile fields. Which next investigation is best?",
+    "options": [
+      "Change the admin API authentication setting to LDAP",
+      "Replace the SAML SP ACS endpoint with UserInfo",
+      "Disable ID-token signature verification to expose hidden claims",
+      "Check the OIDC policy, scope-based claim release, source attributes and UserInfo versus ID-token mapping"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Claims in the ID token and UserInfo are controlled by OIDC policy, source data and granted scope; profile does not mandate every field appear in the ID token.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/developers_reference_guide/pf_userinfo_endpoint.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H023",
+    "track": "PFP-001",
+    "objective": "4.04",
+    "prompt": "A resource server validates a bearer token and receives {\"active\":false} from introspection with HTTP 200. What should the monitoring classification distinguish?",
+    "options": [
+      "The authorization server failed to respond successfully",
+      "A new user was authenticated through SAML",
+      "The admin API rejected an administrative role",
+      "The introspection request succeeded but the token was not valid for access"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Introspection's active flag must not be conflated with the HTTP transport status.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/developers_reference_guide/pf_introspec_endpoint.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-H024",
+    "track": "PFP-001",
+    "objective": "4.05",
+    "prompt": "An OIDC client uses the public key identified by kid and successfully verifies a JWT signature. The token's aud contains a different registered client ID. What should happen?",
+    "options": [
+      "Reject it because issuer signature validity does not prove intended recipient",
+      "Accept it because kid uniquely identifies the client",
+      "Accept it if the user has completed MFA previously",
+      "Request an access token from the SAML SP to replace the audience"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "The audience check is independent and essential; a signed token can still target another application.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_jwks_endpoint.html",
+    "difficulty": "challenge",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X001",
+    "track": "PFP-001",
+    "objective": "1.01",
+    "prompt": "A PingFederate design has one administrative console behind the same public load balancer as four engines. Which change best reduces unnecessary exposure?",
+    "options": [
+      "Increase browser session lifetime",
+      "Serve browser-facing traffic through engines and restrict administration",
+      "Configure one ACS URL per administrator",
+      "Allow SAML assertions only from one engine"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Administrative functions should be separated from the runtime ingress path.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_replicat_config.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X002",
+    "track": "PFP-001",
+    "objective": "1.01",
+    "prompt": "An SSO rollout must handle sudden login bursts. Which baseline matters most before determining node count?",
+    "options": [
+      "Number of registered OIDC scopes alone",
+      "Longest SAML assertion only",
+      "Expected peak authentication rate plus dependency capacity and resilience",
+      "Number of admin console themes"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Capacity planning must account for peak transactions, integrated systems, and failover.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_replicat_config.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X003",
+    "track": "PFP-001",
+    "objective": "1.02",
+    "prompt": "After startup, a TCP listener works but login transactions fail. Which evidence most directly separates initialization from runtime failure?",
+    "options": [
+      "Startup and runtime/server logs plus endpoint health",
+      "The browser bookmark name",
+      "Only the IdP metadata certificate label",
+      "An OAuth scope list alone"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Use startup logs for boot failures and runtime logs for transactions.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/pingfederate_monitoring_guide/pf_logging_reporting_troubleshooting.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X004",
+    "track": "PFP-001",
+    "objective": "1.02",
+    "prompt": "PingFederate does not start after changing a Java runtime. What is the highest-value first check?",
+    "options": [
+      "Clear SP NameID mappings",
+      "Reissue every client secret",
+      "Disable all SAML signatures",
+      "Confirm the Java runtime is supported by the installed PingFederate release"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Release-specific Java support should be checked before unrelated federation changes.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/pingfederate_monitoring_guide/pf_logging_reporting_troubleshooting.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X005",
+    "track": "PFP-001",
+    "objective": "1.03",
+    "prompt": "PingFederate will issue assertions to a partner SaaS application. Which local federation role is relevant?",
+    "options": [
+      "SAML IdP",
+      "SAML SP only",
+      "OAuth resource server exclusively",
+      "LDAP client only"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "It is acting as the IdP for that partner connection.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/help_spbrowserssotasklet_assertioncreationstate.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X006",
+    "track": "PFP-001",
+    "objective": "1.03",
+    "prompt": "An enterprise intends to accept assertions from an outside identity provider into its local service-provider integration. Which configuration family fits the incoming partner?",
+    "options": [
+      "SP connection for outbound IdP SSO",
+      "OIDC only, regardless of protocol",
+      "IdP connection for SAML received by PingFederate as SP",
+      "OAuth scopes instead of partner configuration"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "An IdP connection represents the outside identity provider when PingFederate consumes incoming federation.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/help_spconnectionconfigtasklet_connectionoptionsstate.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X007",
+    "track": "PFP-001",
+    "objective": "1.04",
+    "prompt": "Before upgrading a production PingFederate cluster with plugins, what is most important?",
+    "options": [
+      "Upgrade engines with no staging validation",
+      "Verify plugin compatibility, supported upgrade path, backups and rollback",
+      "Change all partner entity IDs",
+      "Remove all application certificates"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Validate release compatibility and restore strategy including integrations and local files.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_replicat_config.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X008",
+    "track": "PFP-001",
+    "objective": "1.04",
+    "prompt": "A rollback plan preserves only a PingFederate configuration export. What risk remains?",
+    "options": [
+      "Export automatically includes every external dependency",
+      "No risk if an admin account exists",
+      "Rollback needs no testing",
+      "Binaries, local customizations and external dependencies may not be restored"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "A configuration export alone does not capture the whole deployment.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_replicat_config.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X009",
+    "track": "PFP-001",
+    "objective": "2.01",
+    "prompt": "An administrator edits pf.console.authentication and expects it to change the next console login immediately. What is missing?",
+    "options": [
+      "Appropriate PingFederate restart after configuration change",
+      "A new SAML SP partner",
+      "A new OIDC ID token",
+      "OAuth scope approval"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Admin authentication configuration changes in startup files require a start/restart.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_enabling_ldap_auth.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X010",
+    "track": "PFP-001",
+    "objective": "2.01",
+    "prompt": "An engineer proposes turning on unrestricted DEBUG logging indefinitely. What is the better approach?",
+    "options": [
+      "Dump secrets to shared logs",
+      "Remove audit logging permanently",
+      "Enable targeted diagnostic logging briefly, then restore safe levels",
+      "Disable HTTP server metrics"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Verbose troubleshooting logging can create performance and sensitive-data exposure risks.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/pingfederate_monitoring_guide/pf_logging_reporting_troubleshooting.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X011",
+    "track": "PFP-001",
+    "objective": "2.02",
+    "prompt": "The console uses LDAP sign-in; user bind succeeds but nobody has administrative permissions. Where should you investigate?",
+    "options": [
+      "SAML ACS URL",
+      "LDAP administrative role/group mappings",
+      "PKCE verifier generation",
+      "Access token audience"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "LDAP console authentication must map designated identities to administrative roles.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_enabling_ldap_auth.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X012",
+    "track": "PFP-001",
+    "objective": "2.02",
+    "prompt": "A team chooses LDAP-backed PingFederate console authentication. Which setting is directly involved?",
+    "options": [
+      "`response_type=id_token`",
+      "`assertion_consumer_url`",
+      "`openid` scope",
+      "`pf.console.authentication=LDAP` in run.properties"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "The console authentication mode is configured in run.properties.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_enabling_ldap_auth.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X013",
+    "track": "PFP-001",
+    "objective": "2.03",
+    "prompt": "An engine has a different license state than the console in a cluster. What action is most aligned with documented operations?",
+    "options": [
+      "Inspect cluster synchronization/replication and license configuration",
+      "Change SAML audience restrictions",
+      "Remove SP signatures",
+      "Increase access-token TTL"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Cluster replication synchronizes configuration and license information to engines.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_replicat_config.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X014",
+    "track": "PFP-001",
+    "objective": "2.03",
+    "prompt": "A renewal is applied to the admin console but engine status remains Out-of-Date. Which claim is unjustified?",
+    "options": [
+      "The new license was saved in the console",
+      "The engine may require replication",
+      "Every runtime engine is now guaranteed current",
+      "Cluster status should be inspected"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "A save on the console does not prove engines applied updates.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_replicat_config.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X015",
+    "track": "PFP-001",
+    "objective": "2.04",
+    "prompt": "An operations account needs read-only visibility into configuration. Best security design?",
+    "options": [
+      "Share the superuser password",
+      "Assign the least-privileged appropriate admin role",
+      "Give permanent all-access admin API permissions",
+      "Expose the admin console publicly"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Least privilege limits administrative risk.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_enabling_ldap_auth.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X016",
+    "track": "PFP-001",
+    "objective": "2.04",
+    "prompt": "An admin API account can change configuration but should not manage security keys. Which review matters?",
+    "options": [
+      "SAML NameID length",
+      "SP ACS hostname",
+      "Browser screen size",
+      "Roles granted to the API user and separation of responsibilities"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Role permissions should reflect actual duties.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_enabling_ldap_auth.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X017",
+    "track": "PFP-001",
+    "objective": "2.05",
+    "prompt": "Login latency rises and thread exhaustion is suspected. Which evidence is relevant?",
+    "options": [
+      "Runtime notifications, server log and thread diagnostics where enabled",
+      "SAML NameID formatting only",
+      "OAuth redirect path alone",
+      "Browser font size"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Monitor thread health and runtime logs before modifying protocol configurations.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/pingfederate_monitoring_guide/pf_logging_reporting_troubleshooting.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X018",
+    "track": "PFP-001",
+    "objective": "2.05",
+    "prompt": "A monitoring rule alarms on every HTTP 401, including expected negative tests. What is a better alert?",
+    "options": [
+      "Disable auditing forever",
+      "Restart on every 401",
+      "Correlate transaction context and error rates with baselines",
+      "Ignore all failures"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Context and rates distinguish expected denials from real service incidents.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/pingfederate_monitoring_guide/pf_logging_reporting_troubleshooting.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X019",
+    "track": "PFP-001",
+    "objective": "2.06",
+    "prompt": "A team exports configuration before a change. Which statement is most accurate?",
+    "options": [
+      "The export guarantees instant infrastructure rollback",
+      "The archive supports configuration recovery but may not replace full deployment backups",
+      "An export updates every engine automatically",
+      "A configuration archive is equivalent to a new certificate private key"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Preserve configuration and also dependencies, files, binaries and secrets as required.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_replicat_config.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X020",
+    "track": "PFP-001",
+    "objective": "2.06",
+    "prompt": "Disaster recovery testing has never restored a PingFederate archive. What is the critical gap?",
+    "options": [
+      "An unverified restore may fail even if a backup file exists",
+      "The archive must be made public",
+      "A SAML assertion should store the archive",
+      "The admin page must use a specific color"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Recovery plans should test both backup and restore workflows.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_replicat_config.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X021",
+    "track": "PFP-001",
+    "objective": "2.07",
+    "prompt": "After a client change, one engine says Out-of-Date and another says Succeeded. Best immediate action?",
+    "options": [
+      "Modify end-user passwords",
+      "Delete all OAuth clients",
+      "Ignore because the admin node is healthy",
+      "Investigate and complete replication on all engines"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Each engine must apply the current configuration.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_replicat_config.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X022",
+    "track": "PFP-001",
+    "objective": "2.07",
+    "prompt": "Which observation verifies success more reliably than console Save?",
+    "options": [
+      "The UI confirms an administrator login",
+      "All engines show Succeeded and representative requests work through each",
+      "The SAML document is readable as text",
+      "The same username is used twice"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Confirm replicated generation and runtime behavior across nodes.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_replicat_config.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X023",
+    "track": "PFP-001",
+    "objective": "2.08",
+    "prompt": "Inbound SAML messages are signed by a partner with a new key. Which configuration area should be updated?",
+    "options": [
+      "Outbound ID token scope",
+      "LDAP directory host",
+      "Partner connection signature-verification certificate trust",
+      "Browser SSO appearance"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Inbound message signature validation uses trusted partner verification certificates.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_managing_certificates_from_partners.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X024",
+    "track": "PFP-001",
+    "objective": "2.08",
+    "prompt": "Your SAML signing certificate has expired but TLS is healthy. Which repair is relevant?",
+    "options": [
+      "Update the signing certificate and coordinate partner verification trust",
+      "Only rotate browser cookies",
+      "Increase LDAP connection timeout",
+      "Disable token issuance criteria"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "TLS health does not make an expired assertion-signing key valid.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_configuring_digital_signatures_service_provider_connections.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X025",
+    "track": "PFP-001",
+    "objective": "2.09",
+    "prompt": "An LDAP data store connects securely but user queries return no results. Which pair should be examined first?",
+    "options": [
+      "OAuth issuer and PKCE",
+      "SP signature and ACS",
+      "JVM heap and CSS",
+      "Search base and filter relative to directory entries"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Search scope and filter determine which entries are resolved.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/help_datasourcetasklet_ldapconfigstate.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X026",
+    "track": "PFP-001",
+    "objective": "2.09",
+    "prompt": "For directory credentials passing over a network, which configured connection mode is preferred when supported?",
+    "options": [
+      "Plain LDAP with no transport security",
+      "LDAPS or StartTLS with valid trust",
+      "Disable TLS certificate checks",
+      "HTTP GET with username/password"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Secure the directory channel and validate trust.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/help_datasourcetasklet_ldapconfigstate.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X027",
+    "track": "PFP-001",
+    "objective": "2.10",
+    "prompt": "An HTML Form Adapter displays a login page but valid LDAP passwords are rejected. What should be traced?",
+    "options": [
+      "SP audience first",
+      "Admin console skin settings",
+      "Adapter to PCV to LDAP search/bind chain",
+      "OAuth token endpoint only"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Follow the configured validator chain to find the first failing step.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_password_credential_validators.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X028",
+    "track": "PFP-001",
+    "objective": "2.10",
+    "prompt": "Two PCVs are configured for the same form adapter. Which risk matters during diagnosis?",
+    "options": [
+      "One PCV failing can trigger evaluation of another, masking assumptions about which source succeeded",
+      "OAuth scopes disappear",
+      "SAML metadata automatically rotates",
+      "ACS URLs are rewritten"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Ping can try multiple PCVs; verify the source that actually authenticates.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_password_credential_validators.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X029",
+    "track": "PFP-001",
+    "objective": "2.11",
+    "prompt": "A test shows HTTP 400 after SAML POST; which log most directly records individual federation transactions?",
+    "options": [
+      "Admin request log alone",
+      "JVM init log only",
+      "Operating system printer log",
+      "transaction.log"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "PingFederate transaction.log records identity-federation transactions.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/pingfederate_monitoring_guide/pf_logging_reporting_troubleshooting.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X030",
+    "track": "PFP-001",
+    "objective": "2.11",
+    "prompt": "A user reports two identical failures among many concurrent logins. Which diagnostic tactic is strongest?",
+    "options": [
+      "Search for raw passwords",
+      "Correlate a sanitized transaction ID across HTTP trace and server/transaction logs",
+      "Clear all logs before analysis",
+      "Disable audience restrictions"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Correlation confines the investigation to the relevant transaction.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/pingfederate_monitoring_guide/pf_logging_reporting_troubleshooting.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X031",
+    "track": "PFP-001",
+    "objective": "2.12",
+    "prompt": "A high-risk path bypasses the MFA adapter but returns a complete policy contract. What is the weakness?",
+    "options": [
+      "LDAP is necessarily unavailable",
+      "Every SAML audience is wrong",
+      "Authentication policy branch routing does not enforce the required step-up",
+      "Token endpoint returns a missing grant"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Policy branching must require MFA before completing the relevant path.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_policy_contracts.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X032",
+    "track": "PFP-001",
+    "objective": "2.12",
+    "prompt": "Why can a policy contract simplify maintenance across many SAML SP connections?",
+    "options": [
+      "Connections can consume a stable contract rather than directly depend on each authentication source",
+      "It disables all attributes",
+      "It signs every certificate",
+      "It replaces LDAP transport encryption"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "A stable contract separates consumer mapping from authentication-source internals.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_policy_contracts.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X033",
+    "track": "PFP-001",
+    "objective": "3.01",
+    "prompt": "A password validates but a SAML SP rejects “employeeNumber missing”. Which thing has NOT been demonstrated?",
+    "options": [
+      "The user signed in",
+      "The application uses SAML",
+      "That an assertion was delivered",
+      "That the connection contract fulfilled employeeNumber correctly"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Authentication and attribute fulfillment are separate.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/help_spbrowserssotasklet_assertioncreationstate.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X034",
+    "track": "PFP-001",
+    "objective": "3.01",
+    "prompt": "A new adapter changes uid to employeeId, but SP mappings still reference uid. What is the narrowest correction?",
+    "options": [
+      "Disable all signing",
+      "Update the relevant source/contract mapping and retest outgoing assertion",
+      "Turn off HTTPS",
+      "Delete the partner connection"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "Mapping must reference the correct authenticated attribute source.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/help_spbrowserssotasklet_assertioncreationstate.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X035",
+    "track": "PFP-001",
+    "objective": "3.02",
+    "prompt": "A SAML browser delivers a response to a valid HTTPS endpoint but the SP rejects Recipient. Which value is most relevant?",
+    "options": [
+      "Access token refresh time",
+      "Directory group membership",
+      "ACS destination in SubjectConfirmationData and SP registration",
+      "Admin console port"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Recipient/destination conditions must fit the intended ACS context.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/help_spconnectionconfigtasklet_connectionoptionsstate.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X036",
+    "track": "PFP-001",
+    "objective": "3.02",
+    "prompt": "Which pairing correctly distinguishes audience and ACS in SAML?",
+    "options": [
+      "Audience names intended relying party; ACS accepts the browser-delivered response",
+      "Audience is HTTP token endpoint; ACS is LDAP DN",
+      "Both values are the TLS certificate fingerprint",
+      "ACS denotes issuer; Audience is password validator"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "Audience and ACS are distinct trust and delivery concepts.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/help_spbrowserssotasklet_assertioncreationstate.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X037",
+    "track": "PFP-001",
+    "objective": "3.03",
+    "prompt": "An SP-initiated login fails due to an unknown InResponseTo while signature is valid. Which difference is relevant?",
+    "options": [
+      "A client credentials grant",
+      "LDAP host failover",
+      "Cluster license reload",
+      "SP-initiated request-response correlation versus unsolicited IdP-initiated behavior"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "InResponseTo correlation is tied to an originating SP request.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/help_spbrowserssotasklet_assertioncreationstate.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X038",
+    "track": "PFP-001",
+    "objective": "3.03",
+    "prompt": "Which request starts a typical SP-initiated SAML Web SSO flow?",
+    "options": [
+      "IdP changes signing certificate",
+      "A user visits SP and the SP issues an AuthnRequest",
+      "OAuth resource server issues refresh token",
+      "Admin starts a cluster replication"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "The SP usually initiates a browser redirect to the IdP.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/help_spbrowserssotasklet_assertioncreationstate.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X039",
+    "track": "PFP-001",
+    "objective": "4.01",
+    "prompt": "An OAuth client has a correct ID but a code grant is rejected at authorization before login. What should be compared?",
+    "options": [
+      "LDAP admin group only",
+      "SAML assertion NameID",
+      "Allowed grant and registered redirect URI versus request parameters",
+      "PingDirectory server theme"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "Grant and redirect restrictions are checked against client registration.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_configuring_oauth_clients.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X040",
+    "track": "PFP-001",
+    "objective": "4.01",
+    "prompt": "An OIDC application requests “openid profile” but the client is only allowed scope “profile”. What is the needed adjustment?",
+    "options": [
+      "Make OIDC openid scope available to the client and confirm OP configuration",
+      "Remove all scopes",
+      "Send SAML Recipient instead",
+      "Disable certificate verification"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "OIDC requires the openid scope.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_configuring_oauth_clients.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X041",
+    "track": "PFP-001",
+    "objective": "4.02",
+    "prompt": "An unattended server needs to access an API on its own behalf, with no end user. Which grant is typically best?",
+    "options": [
+      "OIDC implicit for browsers",
+      "SAML unsolicited SSO",
+      "Authorization code requiring user redirect",
+      "OAuth client credentials for confidential client"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "Client credentials is intended for client identity rather than an interactive user.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_configuring_oauth_clients.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X042",
+    "track": "PFP-001",
+    "objective": "4.02",
+    "prompt": "An intercepted code is useless without a per-transaction verifier. What protection is this?",
+    "options": [
+      "SAML assertion encryption",
+      "PKCE code challenge/verifier binding",
+      "LDAP referrals",
+      "SP certificate rollover"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "PKCE reduces authorization code interception risk.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/administrators_reference_guide/pf_configuring_oauth_clients.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X043",
+    "track": "PFP-001",
+    "objective": "4.03",
+    "prompt": "A client validates an ID token but user profile fields are not all present. What is a relevant OIDC approach?",
+    "options": [
+      "Accept access tokens as ID tokens",
+      "Ignore signature",
+      "Configure claims/scopes and call UserInfo with an appropriate access token",
+      "Change SP ACS URL"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "OIDC claims can be returned through configured ID token or UserInfo behavior.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/introduction_to_pingfederate/pf_openid_connect.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X044",
+    "track": "PFP-001",
+    "objective": "4.03",
+    "prompt": "An ID token’s aud contains a different client ID than the application. What should the application do?",
+    "options": [
+      "Reject the ID token for audience mismatch",
+      "Accept if HTTPS was used",
+      "Reuse another user’s session",
+      "Convert to SAML without validation"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "ID token audience validation is essential.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/introduction_to_pingfederate/pf_openid_connect.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X045",
+    "track": "PFP-001",
+    "objective": "4.04",
+    "prompt": "An API wants public key material to validate a JWT signature. Which endpoint family normally provides keys?",
+    "options": [
+      "OAuth consent page",
+      "HTML Form Adapter",
+      "SAML Artifact Resolution alone",
+      "OIDC/JWKS key material as published by provider"
+    ],
+    "answer": [
+      3
+    ],
+    "why": "JWKS supplies public keys for JWT signature verification.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/introduction_to_pingfederate/pf_openid_connect.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X046",
+    "track": "PFP-001",
+    "objective": "4.04",
+    "prompt": "A client needs the place to exchange an authorization code. Which endpoint?",
+    "options": [
+      "UserInfo",
+      "Token endpoint",
+      "LDAP search endpoint",
+      "SAML ACS"
+    ],
+    "answer": [
+      1
+    ],
+    "why": "OAuth token endpoint processes supported code exchanges.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/introduction_to_pingfederate/pf_openid_connect.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X047",
+    "track": "PFP-001",
+    "objective": "4.05",
+    "prompt": "A resource API receives a validly signed JWT issued for a different API. Which independent check should deny access?",
+    "options": [
+      "Cookie SameSite only",
+      "Page redirect URL",
+      "Access token audience/resource validation",
+      "SAML NameID length"
+    ],
+    "answer": [
+      2
+    ],
+    "why": "A valid signature does not make a token intended for every resource.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/introduction_to_pingfederate/pf_openid_connect.html",
+    "multi": false
+  },
+  {
+    "id": "PFP-001-X048",
+    "track": "PFP-001",
+    "objective": "4.05",
+    "prompt": "OIDC login succeeds but a client accepts an ID token with an unexpected issuer. Which check is missing?",
+    "options": [
+      "Issuer verification against expected provider",
+      "LDAP host enumeration",
+      "SAML SP entity ID reassignment",
+      "Browser screenshot capture"
+    ],
+    "answer": [
+      0
+    ],
+    "why": "An ID token must be validated for the expected issuer.",
+    "source": "https://docs.pingidentity.com/pingfederate/13.0/introduction_to_pingfederate/pf_openid_connect.html",
+    "multi": false
+  }
+]

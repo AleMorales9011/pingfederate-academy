@@ -1,0 +1,190 @@
+{
+  "PFP-001": {
+    "lessons": [
+      {
+        "id": "PFP-001-01",
+        "level": 1,
+        "title": "Identity federation with PingFederate",
+        "what": "PingFederate helps one system trust a login handled by another system. It is a federation server.",
+        "compare": "PingAccess protects app requests. PingFederate handles identity and sign-in messages between systems.",
+        "why": "People can use one trusted identity across different apps without giving every app their password.",
+        "when": "A company wants workers to sign in once and then open a partner application.",
+        "how": "First identify who signs users in, which app trusts them, and which protocol they share.",
+        "trap": "Do not assume that an SSO connection automatically protects every URL.",
+        "bad": [
+          "Start by creating a PingAccess resource policy.",
+          "Start by copying every user password into the partner app."
+        ]
+      },
+      {
+        "id": "PFP-001-02",
+        "level": 1,
+        "title": "IdP, SP, and SSO roles",
+        "what": "The identity provider, or IdP, authenticates people. The service provider, or SP, receives a trusted sign-in result.",
+        "compare": "The IdP proves the login. The SP hosts the app the user wants to open. One organization may play either role in different connections.",
+        "why": "The roles tell you where to configure trust and where to look when sign-in fails.",
+        "when": "A partner app sends a browser to your identity service to sign in.",
+        "how": "Decide whether PingFederate is acting as IdP or SP for this connection, then match the partner settings.",
+        "trap": "Do not switch the IdP and SP entity identifiers.",
+        "bad": [
+          "Treat PingFederate as both roles without checking the connection.",
+          "Change the OAuth token lifetime to fix an SP identifier."
+        ]
+      },
+      {
+        "id": "PFP-001-03",
+        "level": 1,
+        "title": "SAML, OAuth, and OIDC",
+        "what": "SAML exchanges signed identity statements for browser SSO. OAuth lets a client request access to an API. OIDC adds login identity on top of OAuth.",
+        "compare": "An OAuth access token is not automatically proof of who the user is. An OIDC ID token speaks about the authenticated user.",
+        "why": "Choosing the correct protocol prevents confused authentication and authorization designs.",
+        "when": "A browser-only enterprise app needs SSO, while a mobile app needs a user sign-in and API access.",
+        "how": "Identify the app type and purpose; choose SAML for supported SSO, or OIDC for modern identity sign-in with OAuth access.",
+        "trap": "Do not use an access token as an ID token.",
+        "bad": [
+          "Use OAuth scopes as a replacement for user authentication.",
+          "Use SAML assertions as general API bearer tokens."
+        ]
+      },
+      {
+        "id": "PFP-001-04",
+        "level": 2,
+        "title": "Admin and engine servers",
+        "what": "An administrative server stores and manages PingFederate configuration. Engine servers run authentication and federation traffic.",
+        "compare": "An admin node is for configuring the service; an engine node handles runtime requests. They have different roles.",
+        "why": "Separating management from runtime work supports safer scaling and operations.",
+        "when": "More users are signing in and the company needs additional runtime capacity.",
+        "how": "Check the deployment topology and add or size engine capacity; replicate configuration as your supported deployment requires.",
+        "trap": "Adding an engine does not replace required cluster or load balancer setup.",
+        "bad": [
+          "Send all sign-in traffic to the administrative console.",
+          "Change SAML audience values to increase server capacity."
+        ]
+      },
+      {
+        "id": "PFP-001-05",
+        "level": 2,
+        "title": "Adapters and password validators",
+        "what": "An authentication adapter gathers or verifies a login interaction. A password credential validator, or PCV, checks credentials for supported adapters.",
+        "compare": "An adapter controls an authentication experience; a PCV can validate the password used in that experience. They are not the same object.",
+        "why": "This separation lets you reuse a credential check within different sign-in flows.",
+        "when": "Users should sign in with a company username and password.",
+        "how": "Configure an appropriate adapter and connect a supported password validator to the right user store.",
+        "trap": "A wrong LDAP bind account or search base can break credential checks.",
+        "bad": [
+          "Map a SAML signing certificate into the password field.",
+          "Create only a PCV and assume the sign-in page exists automatically."
+        ]
+      },
+      {
+        "id": "PFP-001-06",
+        "level": 2,
+        "title": "Authentication policies and contracts",
+        "what": "An authentication policy decides which sign-in steps run. A policy contract defines the user details those steps return.",
+        "compare": "A policy controls the path; a contract defines output attributes. A selector can choose a branch.",
+        "why": "You can make sign-in different for different apps or conditions while keeping needed user data.",
+        "when": "Employees use password plus MFA, but a lower-risk app needs a different sign-in path.",
+        "how": "Build the policy tree; choose adapters or selectors; map required contract attributes for the app.",
+        "trap": "A policy can finish but still fail if required contract attributes are empty.",
+        "bad": [
+          "Place every user on an unconditional bypass branch.",
+          "Fix missing policy attributes by increasing OAuth token duration."
+        ]
+      },
+      {
+        "id": "PFP-001-07",
+        "level": 3,
+        "title": "Data stores and attribute mapping",
+        "what": "A data store looks up user information. Attribute mapping chooses which values PingFederate sends to a connection or token.",
+        "compare": "Authentication proves a user signed in; attributes describe the user to the receiving app.",
+        "why": "Apps often need a stable user ID, email, or group information after sign-in.",
+        "when": "A partner needs the employee email address in its SAML assertion.",
+        "how": "Connect the appropriate data store and map the email attribute to the outgoing connection contract.",
+        "trap": "Verify the returned value is present and matches the partner’s expected format.",
+        "bad": [
+          "Change the IdP hostname to manufacture a missing email.",
+          "Use a random session ID instead of the required user attribute."
+        ]
+      },
+      {
+        "id": "PFP-001-08",
+        "level": 3,
+        "title": "SAML connection and ACS URL",
+        "what": "A SAML connection sets up trust between IdP and SP. The ACS URL is where the SP receives a SAML response.",
+        "compare": "The ACS URL receives responses; the entity ID names the participant. They serve different jobs.",
+        "why": "A correct destination stops assertions being sent to the wrong endpoint.",
+        "when": "The partner app rejects sign-in with a response destination error.",
+        "how": "Check the SP metadata, entity ID, ACS URL, and binding in the PingFederate SP connection.",
+        "trap": "An almost correct ACS address can still fail because exact URL matching matters.",
+        "bad": [
+          "Replace the ACS URL with the application logout page.",
+          "Use the IdP entity ID as the ACS URL."
+        ]
+      },
+      {
+        "id": "PFP-001-09",
+        "level": 3,
+        "title": "Signing certificates and SAML trust",
+        "what": "A signing certificate lets a partner check a digital signature on a SAML message or assertion.",
+        "compare": "A signing certificate proves who signed; a TLS certificate protects a network connection. They are not interchangeable.",
+        "why": "The SP needs to trust the signer and know that the message was not changed.",
+        "when": "A partner says a SAML response signature is invalid after certificate rotation.",
+        "how": "Compare the configured signing key, partner verification certificate, and signing requirements.",
+        "trap": "Do not remove signature checks simply to make sign-in pass.",
+        "bad": [
+          "Disable all signature validation to fix the incident.",
+          "Change an OAuth refresh token to repair SAML trust."
+        ]
+      },
+      {
+        "id": "PFP-001-10",
+        "level": 4,
+        "title": "OAuth clients, redirects, and PKCE",
+        "what": "An OAuth client asks an authorization server for tokens. A redirect URI is an allowed return address; PKCE protects the code exchange.",
+        "compare": "The client ID identifies the app. The redirect URI controls where the browser returns. PKCE binds the authorization code to the client instance.",
+        "why": "These settings help prevent authorization codes and tokens going to the wrong place.",
+        "when": "A public mobile client starts an authorization-code login and receives invalid redirect errors.",
+        "how": "Check client registration, exact redirect URI, supported grant, and PKCE settings.",
+        "trap": "Do not weaken redirect matching or add a wildcard to hide errors.",
+        "bad": [
+          "Allow every redirect address by using an open wildcard.",
+          "Send the authorization code directly as an API access token."
+        ]
+      },
+      {
+        "id": "PFP-001-11",
+        "level": 4,
+        "title": "OIDC scopes, claims, and ID tokens",
+        "what": "OIDC uses an ID token to report authentication information and claims about the user. Scopes request information or permissions.",
+        "compare": "An ID token is meant for the client to learn about the login; an access token is meant for accessing a resource.",
+        "why": "Clients must validate token details to trust the login result.",
+        "when": "A client sees an ID token but reports an invalid issuer or audience.",
+        "how": "Check issuer, audience, signature, time claims, client settings, and requested OIDC scopes.",
+        "trap": "Never accept any JWT merely because its text can be decoded.",
+        "bad": [
+          "Ignore issuer and signature as long as the token has an email claim.",
+          "Treat the userinfo endpoint as a general signing key service."
+        ]
+      },
+      {
+        "id": "PFP-001-12",
+        "level": 4,
+        "title": "Troubleshooting SSO and outages",
+        "what": "Login failures must be traced from the browser to the correct PingFederate stage using evidence.",
+        "compare": "A wrong password, missing attribute, invalid signature, and wrong redirect can look alike to a user but have different causes.",
+        "why": "Reading the correct evidence avoids insecure fixes and wasted configuration changes.",
+        "when": "A user loops back to login after an app upgrade.",
+        "how": "Find the failing step, inspect the related PingFederate logs, request values, partner settings, and clock.",
+        "trap": "Avoid disabling checks or changing many unrelated settings at once.",
+        "bad": [
+          "Turn off signature checks before reading the error.",
+          "Modify all partner connections at once to see if one works."
+        ]
+      }
+    ],
+    "docs": [
+      "https://docs.pingidentity.com/pingfederate/13.1/administrators_reference_guide/pf_administrators_reference_guide.html",
+      "https://docs.pingidentity.com/pingfederate/13.0/introduction_to_pingfederate/pf_key_conc.html"
+    ]
+  }
+}
